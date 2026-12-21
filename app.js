@@ -131,6 +131,12 @@ return (0,c.jsxs)(rt,{label:"Project defaults",title:"What a new project starts 
 msg?(0,c.jsx)("p",{className:"hub-note",children:msg}):null
 ]});
 }
+var HUB_MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function hubDate(d,year){
+if(!/^\d{4}-\d{2}-\d{2}$/.test(d||""))return d||"";
+var p=d.split("-");var m=HUB_MON[Number(p[1])-1]||p[1];
+return Number(p[2])+" "+m+(year?" "+p[0]:"");
+}
 function hubQuiet(p){
 var ms=(p&&p.milestones)||[];
 var newest="";
@@ -143,7 +149,7 @@ if(!newest)return {quiet:false,since:""};
 var t=new Date();t.setHours(0,0,0,0);
 var x=new Date(newest+"T00:00:00");x.setHours(0,0,0,0);
 var days=Math.round((t-x)/86400000);
-return {quiet:days>14,since:newest,days:days};
+return {quiet:days>14,since:hubDate(newest,true),days:days};
 }
 function HubDeadlines(props){
 var BASE="https://firestore.googleapis.com/v1/projects/nwh-relay/databases/(default)/documents/threads/hub/deadlines";
@@ -176,11 +182,11 @@ body=(0,c.jsx)("p",{className:"hub-body",children:"Reading the deadlines..."});
 body=(0,c.jsx)("p",{className:"hub-body",children:"No project has a deadline set. Type one on a project's Overview and it appears here as it comes close."});
 }else if(atRisk.length===0){
 var nearest=list.slice().sort(function(a,b){return a.date<b.date?-1:1})[0];
-body=(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)("p",{className:"hub-body",children:"Nothing is due in the next "+win+" days."}),(0,c.jsx)("ul",{className:"hub-rows",children:(0,c.jsxs)("li",{className:"hub-row",children:[(0,c.jsxs)("div",{className:"hub-row-body",children:[(0,c.jsx)("p",{className:"hub-row-title",children:nameOf(nearest.code)}),(0,c.jsx)("p",{className:"hub-row-meta",children:"Nearest deadline, "+nearest.date})]}),(0,c.jsx)("div",{className:"hub-row-end",children:(0,c.jsx)("p",{className:"hub-value",children:days(nearest.date)+" days"})})]})})]});
+body=(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)("p",{className:"hub-body",children:"Nothing is due in the next "+win+" days."}),(0,c.jsx)("ul",{className:"hub-rows",children:(0,c.jsxs)("li",{className:"hub-row",children:[(0,c.jsxs)("div",{className:"hub-row-body",children:[(0,c.jsx)("p",{className:"hub-row-title",children:nameOf(nearest.code)}),(0,c.jsx)("p",{className:"hub-row-meta",children:"Nearest deadline, "+hubDate(nearest.date,true)})]}),(0,c.jsx)("div",{className:"hub-row-end",children:(0,c.jsx)("p",{className:"hub-value",children:days(nearest.date)+" days"})})]})})]});
 }else{
 body=(0,c.jsx)("ul",{className:"hub-rows",children:atRisk.map(function(r){
 var n=days(r.date);
-return (0,c.jsxs)("li",{className:"hub-row",children:[(0,c.jsxs)("div",{className:"hub-row-body",children:[(0,c.jsx)("p",{className:"hub-row-title",children:nameOf(r.code)}),(0,c.jsx)("p",{className:"hub-row-meta",children:r.date})]}),(0,c.jsx)("div",{className:"hub-row-end",children:(0,c.jsx)("p",{className:"hub-value",children:n<0?(Math.abs(n)+" days overdue"):(n===0?"Due today":(n+" days left"))})})]},r.code)})});
+return (0,c.jsxs)("li",{className:"hub-row",children:[(0,c.jsxs)("div",{className:"hub-row-body",children:[(0,c.jsx)("p",{className:"hub-row-title",children:nameOf(r.code)}),(0,c.jsx)("p",{className:"hub-row-meta",children:hubDate(r.date,true)})]}),(0,c.jsx)("div",{className:"hub-row-end",children:(0,c.jsx)("p",{className:"hub-value",children:n<0?(Math.abs(n)+" days overdue"):(n===0?"Due today":(n+" days left"))})})]},r.code)})});
 }
 return (0,c.jsxs)(rt,{label:"Deadlines at risk",title:"What is due inside "+win+" days, soonest first",children:[body]});
 }
