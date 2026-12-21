@@ -2263,3 +2263,16 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 .hub-card:has(.hub-props) .hub-row-meta { color: var(--muted); hyphens: none; -webkit-hyphens: none; }
 .hub-props-sum { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .hub-card:has(.hub-props) .hub-btn-primary { background: #4c3ca8; color: #fff; }
+
+/* Home paints its second card with the accent gradient by position; the proposals
+   card must sit on the white surface, so the accent is taken back here and kept
+   only on the Yes action. */
+[data-page="/"] .hub-main > .hub-card:has(.hub-props) { background: var(--card); color: var(--ink); }
+[data-page="/"] .hub-main > .hub-card:has(.hub-props)::before,
+[data-page="/"] .hub-main > .hub-card:has(.hub-props)::after { background: none; }
+[data-page="/"] .hub-main > .hub-card:has(.hub-props) .hub-h2,
+[data-page="/"] .hub-main > .hub-card:has(.hub-props) .hub-row-title,
+[data-page="/"] .hub-main > .hub-card:has(.hub-props) .hub-value { color: var(--ink); }
+[data-page="/"] .hub-main > .hub-card:has(.hub-props) .hub-label,
+[data-page="/"] .hub-main > .hub-card:has(.hub-props) .hub-row-meta { color: var(--muted); }
+[data-page="/"] .hub-main > .hub-card:has(.hub-props) .hub-btn-primary { background: #4c3ca8; color: #fff; }
