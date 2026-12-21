@@ -1808,3 +1808,45 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 [data-page="/agents"] .hub-rail { align-self: start; height: auto; }
 [data-page="/agents"] .hub-rail .hub-progress { display: none; }
 [data-page="/agents"] .hub-rail::after { content: "19 seats: 3 in Instinct, 4 in Design, 5 in Development, 4 in Marketing, 3 in Security."; display: block; margin-top: 14px; font-size: 13px; line-height: 1.5; color: #6b6b76; }
+
+/* a narrow card stacks its seat rows instead of pushing them past its edge */
+.hub-card { container-type: inline-size; }
+@container (max-width: 440px) {
+    .hub-seat-line, .hub-seat-block { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+    .hub-seat-line > :last-child, .hub-seat-block > :last-child { padding-left: 0; }
+}
+
+/* the thread stacks up from just above the composer, like a phone chat */
+.hub-chat { display: flex; flex-direction: column; }
+.hub-thread { flex: 1 1 auto; min-height: 0; justify-content: flex-end; }
+
+/* a card is the size of its content: no stretching to a neighbour's height */
+.hub-main { align-items: start; }
+@media (min-width: 1024px) {
+    .hub-main { align-items: start; }
+    .hub-main > .hub-card, .hub-main > .hub-ringcard { height: auto; }
+}
+/* denser home: one screen holds the new card, the ring and the queue */
+[data-page="/"] .hub-main { gap: 10px; padding-top: 0; }
+[data-page="/"] .hub-card { padding: 14px 16px; margin-bottom: 10px; border-radius: 20px; }
+[data-page="/"] .hub-ringcard { padding: 14px 16px; margin-bottom: 10px; gap: 8px; }
+[data-page="/"] .hub-row { padding: 9px 11px; gap: 10px; border-radius: 14px; }
+[data-page="/"] .hub-row-title { font-size: 14px; }
+[data-page="/"] .hub-row-meta { font-size: 12px; }
+[data-page="/"] .hub-card-label, [data-page="/"] .hub-eyebrow { font-size: 11px; }
+[data-page="/"] .hub-h2 { font-size: 15px; }
+[data-page="/"] .hub-ring { width: 72px !important; height: 72px !important; }
+[data-page="/"] .hub-ring svg { width: 72px !important; height: 72px !important; }
+[data-page="/"] .hub-ring-value { font-size: 16px; }
+[data-page="/"] .hub-ring-label { font-size: 8.5px; }
+[data-page="/"] .hub-ring-h { font-size: 14px; }
+[data-page="/"] .hub-ring-m { font-size: 12px; }
+[data-page="/"] .hub-rows { gap: 6px; }
+@media (max-width: 1023px) {
+    [data-page="/"] .hub-main { padding: 0 14px 150px; }
+    [data-page="/"] .hub-title { font-size: 21px; }
+}
+/* one scroll region per page: on chat routes only the thread scrolls, never the page */
+[data-page="/chat"] .hub-main, [data-page="/project"] .hub-main { padding-bottom: 8px; overflow: hidden; }
+.hub-chatpage { height: calc(100dvh - 224px); }
+@media (max-width: 1023px) { .hub-chatpage { height: calc(100dvh - 232px); } }
