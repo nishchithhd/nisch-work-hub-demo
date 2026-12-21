@@ -2289,3 +2289,11 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 
 [data-page="/"] .hub-main > .hub-card:has(.hub-props) .hub-btn:not(.hub-btn-primary),
 [data-page="/"] .hub-main > .hub-card:has(.hub-props) .hub-btn:not(.hub-btn-primary):hover { color: var(--ink); }
+
+/* The folder's brief reads as a document: headings, weight, spacing. */
+.hub-brief-doc h3 { font-size: 16px; font-weight: 650; margin: 0 0 6px; color: var(--ink); }
+.hub-brief-doc h4 { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 4px; }
+.hub-brief-doc p { margin: 0 0 6px; line-height: 1.5; color: var(--ink-2); }
+.hub-brief-doc ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-2); }
+.hub-brief-doc li { margin: 3px 0; }
+.hub-brief-doc b { color: var(--ink); font-weight: 620; }
