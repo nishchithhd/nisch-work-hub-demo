@@ -1715,7 +1715,9 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 
 /* the chat is the page: thread fills the content area, composer pinned under it, details as a narrow side column */
 .hub-chatpage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
-.hub-chatcol { order: 1; min-width: 0; display: flex; }
+.hub-chatcol { order: 1; min-width: 0; display: flex; flex-direction: column; width: 100%; }
+.hub-chatcol > .hub-card { width: 100%; }
+.hub-chat-note { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
 .hub-chatside { order: 2; min-width: 0; }
 @media (min-width: 1024px) {
     .hub-chatpage { grid-template-columns: minmax(0, 1fr) 264px; gap: 20px; }
