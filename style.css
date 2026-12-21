@@ -1752,3 +1752,8 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 /* the chat page and the project tiles own the whole content width, never one narrow grid column */
 .hub-chatpage, .hub-ptiles { grid-column: 1 / -1; width: 100%; }
 @media (min-width: 1024px) and (max-width: 1599px) { .hub-main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* cards never overflow their column, and a page that owns the width actually stretches */
+.hub-main > .hub-card, .hub-main > .hub-ringcard { overflow: hidden; }
+.hub-chatpage--company .hub-chatcol, .hub-chatpage--company .hub-chatcol > .hub-card { width: 100%; flex: 1 1 100%; }
+.hub-card.is-accent :is(.hub-seat-line, .hub-seat-block, .hub-seat-key, .hub-seat-val, .hub-seat-team) { min-width: 0; overflow-wrap: anywhere; }
