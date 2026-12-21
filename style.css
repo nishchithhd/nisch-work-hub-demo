@@ -415,7 +415,8 @@ body {
 /* Motion runs by default, whatever the phone asks for. The Settings switch is the only thing that turns it off. */
     /* the lens carries the weight: it travels with a settle rather than snapping */
     .hub-dock-pill {
-        transition: left var(--motion-lens) var(--motion-settle), width var(--motion-lens) var(--motion-settle);
+        left: 0;
+        transition: transform var(--motion-lens) var(--motion-settle), width var(--motion-lens) var(--motion-settle);
     }
     .hub-tab { transition: color 220ms ease; }
     .hub-tab-icon, .hub-tab-label { transition: opacity 90ms ease; }
@@ -460,9 +461,28 @@ body {
         to { opacity: 0; transform: translateY(6px); }
     }
 
+
+/* the page itself moves: the old view leaves while the new one arrives */
+.hub-stage { position: relative; min-height: 100vh; }
+.hub-page.is-entering { animation: hub-page-in 300ms var(--motion-settle) both; }
+.hub-page.is-leaving {
+    position: absolute; top: 0; left: 0; right: 0;
+    animation: hub-page-out 240ms ease both; pointer-events: none;
+}
+@keyframes hub-page-in {
+    from { opacity: 0; transform: translate3d(0, 14px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes hub-page-out {
+    from { opacity: 1; transform: translate3d(0, 0, 0); }
+    to { opacity: 0; transform: translate3d(0, -8px, 0); }
+}
+
 html.hub-motion-off {
     .hub-btn { transition: none; }
     .hub-dock-pill { transition: none; }
+    .hub-page.is-entering, .hub-page.is-leaving { animation: none; }
+    .hub-page.is-leaving { display: none; }
     .hub-tab, .hub-tab-icon, .hub-tab-label { transition: none; animation: none; }
     .hub-dock-menu, .hub-dock-menu-item { animation: none; }
 }
