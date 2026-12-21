@@ -2316,5 +2316,7 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 }
 /* at 320 the chat thread was a 69px slit: the composer left room for one clipped message */
 @media (max-width:359px){
+  .hub-chatcol .hub-card{height:auto !important;min-height:0 !important}
+  .hub-chat{height:auto !important;min-height:0}
   .hub-chatcol .hub-thread, .hub-chat .hub-thread{min-height:190px}
 }
