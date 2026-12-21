@@ -2308,7 +2308,7 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 /* a row's right column may shrink and wrap: a long flag never crosses the card edge */
 .hub-row-end{min-width:0}
 .hub-row-end .hub-row-meta{text-align:right;overflow-wrap:anywhere}
-@media (max-width:430px){
+@media (max-width:359px){
   .hub-rows .hub-row{flex-wrap:wrap}
   .hub-rows .hub-row .hub-row-body{flex:1 1 100%}
   .hub-rows .hub-row .hub-row-end{flex:0 0 100%;flex-direction:row;justify-content:space-between;align-items:baseline;text-align:left;margin-top:4px}
