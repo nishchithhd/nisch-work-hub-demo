@@ -1768,3 +1768,19 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 .hub-chatcol .hub-thread { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 8px; }
 .hub-chatcol .hub-chat-empty { flex: 1 1 auto; min-height: 0; }
 .hub-chatcol .hub-composer { position: sticky; bottom: 0; flex: 0 0 auto; margin-top: 10px; }
+
+/* a sent message carries its own time, seat and attachments */
+.hub-msg-media { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.hub-msg-media audio { width: 240px; max-width: 100%; }
+.hub-msg-media img { max-width: 220px; border-radius: 12px; display: block; }
+.hub-thread--sent { margin-top: 10px; }
+
+/* the input is a one-line box that grows: real padding, no stretched slab */
+.hub-composer--chat { padding: 4px 6px 6px; }
+.hub-composer--chat .hub-composer-row { align-items: flex-end; }
+.hub-composer--chat .hub-composer-input {
+    box-sizing: border-box; align-self: flex-start;
+    padding: 12px 14px; line-height: 22px; min-height: 46px; max-height: 148px;
+    border-radius: 16px; background: transparent;
+}
+.hub-composer-tools { padding: 4px 6px 2px; }
