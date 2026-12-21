@@ -2300,3 +2300,8 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 
 /* 2026-12-21: no word may split at a line end, anywhere on the hub */
 *{hyphens:none !important;-webkit-hyphens:none !important;-ms-hyphens:none !important;}
+/* deadline field: the date control needs the whole width, never a clipped placeholder */
+.hub-facts .hub-fact-wide{grid-column:1 / -1}
+.hub-deadline-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hub-deadline-row .hub-input{flex:1 1 150px;min-width:0;width:100%}
+.hub-deadline-row .hub-btn{flex:0 0 auto}

@@ -127,10 +127,9 @@ if(saved){
 var d0=new Date(saved+"T00:00:00"),t=new Date();d0.setHours(0,0,0,0);t.setHours(0,0,0,0);
 left=Math.round((d0-t)/86400000);
 }
-return (0,c.jsxs)("div",{children:[
+return (0,c.jsxs)("div",{className:"hub-fact-wide",children:[
 (0,c.jsx)("p",{className:"hub-fact-label",children:"Deadline"}),
-(0,c.jsx)("input",{className:"hub-input",type:"date",value:val,onChange:function(e){setVal(e.target.value)},"aria-label":"Deadline for "+code}),
-(0,c.jsx)("button",{type:"button",className:"hub-btn",onClick:save,children:"Save"}),
+(0,c.jsxs)("div",{className:"hub-deadline-row",children:[(0,c.jsx)("input",{className:"hub-input",type:"date",value:val,onChange:function(e){setVal(e.target.value)},"aria-label":"Deadline for "+code}),(0,c.jsx)("button",{type:"button",className:"hub-btn",onClick:save,children:"Save"})]}),
 saved?(0,c.jsx)("p",{className:"hub-fact-value",children:left===0?"Due today":left>0?(left+" days left"):(Math.abs(left)+" days overdue")}):(0,c.jsx)("p",{className:"hub-fact-value",children:"No deadline set"}),
 msg?(0,c.jsx)("p",{className:"hub-note",children:msg}):null
 ]});
