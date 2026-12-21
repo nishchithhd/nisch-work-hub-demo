@@ -2318,5 +2318,6 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 @media (max-width:359px){
   .hub-chatcol .hub-card{height:auto !important;min-height:0 !important}
   .hub-chat{height:auto !important;min-height:0}
+  .hub-composer{position:static !important}
   .hub-chatcol .hub-thread, .hub-chat .hub-thread{min-height:190px}
 }
