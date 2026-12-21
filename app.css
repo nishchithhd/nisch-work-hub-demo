@@ -345,17 +345,21 @@ body {
 
 /* the floating bar carries every destination, on the phone and on the desktop */
     .hub-dock {
-        display: flex; align-items: center; gap: 8px;
-        position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-        z-index: 30; height: 60px; padding: 0 8px; justify-content: center;
+        display: flex; align-items: center; gap: 10px;
+        position: fixed; left: 0; right: 0; bottom: 0;
+        z-index: 30; height: auto;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+        justify-content: space-between;
+        background: #f4f2fb;
+        border-top: 1px solid rgba(24, 34, 64, 0.08);
+        box-shadow: 0 -12px 30px rgba(38, 54, 96, 0.10);
     }
     .hub-dock-capsule {
         position: relative; display: flex; align-items: center; gap: 0;
-        flex: 0 1 auto; height: 56px; padding: 6px;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(248, 246, 251, 0.62));
-        -webkit-backdrop-filter: blur(22px) saturate(160%);
-        backdrop-filter: blur(22px) saturate(160%);
-        border-radius: 24px; box-shadow: var(--shadow);
+        flex: 1 1 auto; min-width: 0; height: 56px; padding: 6px;
+        background: rgba(255, 255, 255, 0.72);
+        border-radius: 18px;
+        box-shadow: inset 0 0 0 1px rgba(24, 34, 64, 0.06);
     }
     /* the lens is the glass: a translucent pane that frosts whatever the bar shows through it */
     .hub-dock-pill {
@@ -1659,6 +1663,20 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 .hub-ring-h { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 .hub-ring-m { margin: 0; font-size: 13px; color: var(--muted); max-width: 46ch; }
 
+/* the stat tile on a phone: the ring and its two lines are one block. The ring
+   holds the left edge and the text fills the rest, so no band of the card is
+   left empty beside it. */
+@media (max-width: 1023px) {
+    .hub-ringcard {
+        display: grid; grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto; column-gap: 16px; row-gap: 2px;
+        align-items: center;
+    }
+    .hub-ringcard > .hub-ring { grid-column: 1; grid-row: 1 / span 2; }
+    .hub-ringcard > .hub-ring-h { grid-column: 2; grid-row: 1; align-self: end; }
+    .hub-ringcard > .hub-ring-m { grid-column: 2; grid-row: 2; align-self: start; }
+}
+
 /* projects as tiles: name, code chip, when it last moved, its state */
 .hub-ptiles { display: grid; grid-template-columns: 1fr; gap: 14px; }
 @media (min-width: 1024px) { .hub-ptiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1916,6 +1934,29 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 @media (prefers-reduced-motion: reduce) {
     .hub-dots i { animation: none; opacity: 0.55; }
 }
+
+/* ==========================================================================
+   The floating bar sits on a solid strip. His words: the bar is see-through and
+   card text can be read through it. The strip behind the capsule is opaque from
+   its own top edge, with a short fade above it so the edge is soft rather than a
+   cut. The capsule and the sheet keep their look; nothing behind them shows.
+   ========================================================================== */
+/* the bar is solid and edge to edge, so nothing behind it can be read; the pill
+   sits inside the capsule and the plus is a member of the bar, not a floater */
+.hub-dock-capsule { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hub-dock-pill { top: 5px; bottom: 5px; }
+.hub-dock-add { width: 48px; height: 48px; }
+/* the plus sheet is the opposite treatment on purpose: glass, so the page softens
+   under it instead of being cut off, with the labels fully legible on the blur */
+.hub-dock-menu {
+    background: linear-gradient(180deg, rgba(40, 34, 56, 0.62), rgba(24, 20, 34, 0.58));
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+    border-radius: var(--r-lg);
+    box-shadow: 0 26px 60px rgba(12, 10, 20, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+.hub-dock-menu-item, .hub-dock-menu-item .hub-tab-label { color: #ffffff; }
+.hub-dock-menu-item .hub-tab-icon { color: rgba(255, 255, 255, 0.86); }
 
 /* the team card on Agents: the seat grid was sizing its track to max-content, so the
    card's content ran wider than the card. Chosen by what the card holds, not by position. */
