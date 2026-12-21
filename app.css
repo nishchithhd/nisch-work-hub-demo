@@ -1788,3 +1788,13 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 /* the empty state sits under the header, never centred in a void */
 .hub-chatcol .hub-chat-empty { place-content: start center; padding: 8px 0 0; }
 .hub-chatcol .hub-card { height: 100%; }
+
+/* agents: the grid takes its columns from the width, nothing is cut, no word breaks mid-word */
+[data-page="/agents"] .hub-main { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+[data-page="/agents"] .hub-card { min-width: 0; overflow: visible; }
+.hub-card :is(h1,h2,h3,p,span,li,button,a,strong) { overflow-wrap: normal; word-break: normal; }
+.hub-card.is-accent :is(.hub-seat-line, .hub-seat-block, .hub-seat-key, .hub-seat-val, .hub-seat-team) { overflow-wrap: normal; }
+.hub-seat-line, .hub-seat-block { grid-template-columns: minmax(88px, max-content) minmax(0, 1fr); }
+@media (max-width: 1023px) {
+    [data-page="/agents"] .hub-main { grid-template-columns: minmax(0, 1fr); }
+}
