@@ -119,7 +119,7 @@ function save(){
 var m=Number(inp);
 if(!m||m<5||m>1440){setMsg("Give it between 5 and 1440 minutes.");return}
 setMsg("Saving...");
-fetch(BASE+"/settings?updateMask.fieldPaths=waitMinutes",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{waitMinutes:{stringValue:String(m)}}})})
+fetch(BASE+"/settings?updateMask.fieldPaths=waitMinutes",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"projects/nwh-relay/databases/(default)/documents/threads/hub/settings",fields:{waitMinutes:{stringValue:String(m)}}})})
 .then(function(r){if(!r.ok)throw new Error("settings-"+r.status);return fetch(BASE+"/proposals?pageSize=50",{cache:"no-store"})})
 .then(function(r){return r.json()})
 .then(function(j){
