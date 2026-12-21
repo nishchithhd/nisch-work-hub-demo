@@ -1813,6 +1813,9 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 .hub-card.is-accent :is(.hub-seat-line, .hub-seat-block, .hub-seat-key, .hub-seat-val, .hub-seat-team) { overflow-wrap: normal; }
 /* the tinted team card is chosen by position on Agents, not by the accent class */
 [data-page="/agents"] .hub-main > .hub-card:nth-of-type(2) :is(.hub-seat-line, .hub-seat-block, .hub-seat-key, .hub-seat-val, .hub-seat-team) { min-width: 0; overflow-wrap: anywhere; }
+/* the team card at 1280 is narrower than a seat row wants: label over value, nothing cut */
+[data-page="/agents"] .hub-main > .hub-card:nth-of-type(2) :is(.hub-seat-line, .hub-seat-block) { display: block; }
+[data-page="/agents"] .hub-main > .hub-card:nth-of-type(2) .hub-seat-key { display: block; min-width: 0; margin-bottom: 2px; }
 .hub-seat-line, .hub-seat-block { grid-template-columns: minmax(88px, max-content) minmax(0, 1fr); }
 @media (max-width: 1023px) {
     [data-page="/agents"] .hub-main { grid-template-columns: minmax(0, 1fr); }
