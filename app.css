@@ -1857,3 +1857,12 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 /* the chat routes own the viewport: the document itself never scrolls there */
 html:has(.hub-shell[data-page="/chat"]), html:has(.hub-shell[data-page="/project"]),
 body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project"]) { overflow: hidden; height: 100%; }
+
+/* the ring reads as a number and nothing else; the line under it already names the measure */
+[data-page="/"] .hub-ring-label { display: none; }
+[data-page="/"] .hub-ring-value { font-size: 20px; }
+/* the queue numbers have to read on the tinted card */
+.hub-card.is-accent .hub-num, .hub-chatpage--company .hub-num {
+    background: #ffffff; color: #2f1f74; font-weight: 700;
+    box-shadow: 0 2px 6px rgba(24, 16, 60, 0.22);
+}
