@@ -789,3 +789,170 @@ a.hub-btn { display: inline-flex; align-items: center; justify-content: center; 
     .hub-tab { height: 48px; font-size: 12.5px; }
     .hub-tab.active { flex-basis: var(--tab-w, 88px); }
 }
+
+/* ==========================================================================
+   Dark glass. The theme is taken from the reference he recorded: a deep
+   low-contrast ground, every surface a pane of frosted glass, a lighter glass
+   pill inside the capsule for the active destination, one tinted pill for the
+   primary action. The tint is the hub's own lavender-peach accent, not blue.
+   ========================================================================== */
+
+:root {
+    --ink: #f6f4fa;
+    --ink-2: rgba(246, 244, 250, 0.86);
+    --muted: rgba(246, 244, 250, 0.58);
+    --faint: rgba(246, 244, 250, 0.36);
+    --card: rgba(255, 255, 255, 0.08);
+    --dark: #f2effa;
+    --lime: #d9f36a;
+    --pale: rgba(255, 255, 255, 0.10);
+    --pale-2: rgba(255, 255, 255, 0.16);
+    --lav: rgba(198, 172, 255, 0.18);
+    --peach: rgba(255, 190, 150, 0.16);
+    --pink: rgba(255, 168, 190, 0.16);
+    --green: rgba(170, 226, 160, 0.14);
+    --accent: #cdb2ff;
+    --accent-2: #f0b79c;
+    --accent-ink: #191024;
+    --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.20), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --glass-depth: 0 30px 70px rgba(0, 0, 0, 0.48), 0 2px 10px rgba(0, 0, 0, 0.28);
+    --hairline: rgba(255, 255, 255, 0.08);
+    --shadow: 0 30px 70px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.26);
+}
+
+/* the ground: deep, with a soft shift in it so the glass has something to hold */
+body, .hub-stage {
+    background:
+        radial-gradient(72% 52% at 10% -4%, rgba(124, 92, 186, 0.55), rgba(124, 92, 186, 0) 70%),
+        radial-gradient(58% 44% at 94% 6%, rgba(196, 122, 158, 0.42), rgba(196, 122, 158, 0) 72%),
+        radial-gradient(86% 62% at 48% 108%, rgba(92, 74, 150, 0.42), rgba(92, 74, 150, 0) 72%),
+        linear-gradient(168deg, #0c0913 0%, #141020 46%, #0a0810 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+}
+
+/* every pane: frosted, translucent, a hairline of light along its top edge */
+.hub-card, .hub-dock-capsule, .hub-auth-card, .hub-dock-menu, .hub-composer, .hub-tree, .hub-intercept {
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+    box-shadow: var(--glass-depth), var(--glass-edge);
+    border-radius: 28px;
+}
+.hub-card { border-radius: 28px; }
+
+/* the dark card is a deeper pane, not a painted slab */
+.hub-ringcard {
+    background: linear-gradient(160deg, rgba(58, 48, 84, 0.62), rgba(30, 25, 44, 0.62));
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    backdrop-filter: blur(28px) saturate(160%);
+    border-radius: 28px;
+    box-shadow: 0 34px 74px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+/* rows: hairlines at very low opacity, glass only where a row is its own object */
+.hub-row, .hub-seat, .hub-ladder li, .hub-facts > div, .hub-switches > li {
+    background: rgba(255, 255, 255, 0.045);
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.hub-row--link:hover { background: rgba(255, 255, 255, 0.09); }
+.hub-seat.is-open { background: rgba(255, 255, 255, 0.08); box-shadow: var(--glass-depth), var(--glass-edge); }
+
+/* type: primary near-white, secondary at about 60 percent, labels small and quiet */
+.hub-label, .hub-eyebrow { color: rgba(246, 244, 250, 0.46); letter-spacing: 0.14em; }
+.hub-row-meta, .hub-note, .hub-aside, .hub-card .hub-row-meta { color: var(--muted); }
+.hub-title, .hub-h2, .hub-row-title { color: var(--ink); }
+.hub-body { color: var(--ink-2); }
+
+/* one tinted pill per card for the primary action */
+.hub-btn { background: rgba(255, 255, 255, 0.10); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline); }
+.hub-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.hub-btn-primary, .hub-send {
+    background: linear-gradient(180deg, #dcc6ff, #c2a2f7);
+    color: var(--accent-ink);
+    box-shadow: 0 14px 30px rgba(150, 110, 230, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.hub-btn-primary:hover, .hub-send:hover { background: linear-gradient(180deg, #e6d5ff, #cdb2ff); }
+.hub-mark { background: rgba(255, 255, 255, 0.12); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px var(--hairline); }
+.hub-avatar { background: rgba(255, 255, 255, 0.12); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline); }
+
+/* chips and small pills */
+.hub-chip, .hub-step, .hub-chip-btn {
+    background: rgba(255, 255, 255, 0.09); color: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.hub-chip.is-lime { background: rgba(217, 243, 106, 0.18); color: #e8f8b0; }
+.hub-chip.is-peach { background: rgba(255, 190, 150, 0.16); color: #ffd6bb; }
+.hub-step.is-now { background: rgba(205, 178, 255, 0.22); color: #f0e6ff; }
+.hub-chip-btn.is-on { background: rgba(205, 178, 255, 0.26); color: #f2e9ff; }
+
+/* a line that belongs to another project */
+.hub-intercept { background: linear-gradient(160deg, rgba(255, 190, 150, 0.16), rgba(255, 168, 190, 0.10)); }
+.hub-intercept-title { color: #ffd9c4; }
+.hub-intercept-line { color: rgba(255, 226, 210, 0.78); }
+
+/* messages, tree, inputs: glass on glass */
+.hub-msg-body { background: rgba(255, 255, 255, 0.08); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline); }
+.hub-msg-you .hub-msg-body { background: linear-gradient(180deg, rgba(205, 178, 255, 0.34), rgba(180, 150, 240, 0.26)); color: #f7f2ff; border-bottom-right-radius: 6px; }
+.hub-tree { background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--hairline); }
+.hub-input, .hub-composer-input, .hub-row--plain .hub-row {
+    background: rgba(255, 255, 255, 0.07); color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.hub-input::placeholder, .hub-composer-input::placeholder { color: var(--faint); }
+.hub-composer-icons span { background: rgba(255, 255, 255, 0.10); color: var(--ink-2); }
+.hub-composer-icons span:last-child { background: rgba(255, 255, 255, 0.16); color: var(--ink); }
+.hub-toggle { background: rgba(255, 255, 255, 0.14); }
+.hub-toggle-knob { background: #f6f4fa; }
+
+/* the capsule bar and the lighter glass pill inside it */
+.hub-dock-capsule {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.07));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+.hub-dock-pill {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.12));
+    -webkit-backdrop-filter: blur(18px) saturate(190%);
+    backdrop-filter: blur(18px) saturate(190%);
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.hub-dock-pill::after {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0) 44%),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0, rgba(255, 255, 255, 0) 9%, rgba(255, 255, 255, 0) 91%, rgba(255, 255, 255, 0.18) 100%);
+}
+.hub-tab { color: var(--muted); }
+.hub-tab.active { color: var(--ink); }
+.hub-dock-add {
+    background: rgba(255, 255, 255, 0.14); color: var(--ink);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+.hub-dock-add.is-current { background: rgba(255, 255, 255, 0.22); }
+.hub-dock-menu {
+    background: linear-gradient(180deg, rgba(38, 32, 52, 0.86), rgba(24, 20, 34, 0.86));
+    -webkit-backdrop-filter: blur(34px) saturate(180%);
+    backdrop-filter: blur(34px) saturate(180%);
+}
+.hub-dock-menu-item { color: var(--ink); }
+.hub-dock-menu-item.active { background: rgba(255, 255, 255, 0.10); }
+
+/* the sign-in gate is a pane too */
+.hub-auth { background: transparent; }
+.hub-auth-card { border-radius: 32px; }
+.hub-auth-eyebrow, .hub-auth-line { color: var(--muted); }
+.hub-auth-title { color: var(--ink); }
+.hub-auth-line strong { color: var(--ink); }
+.hub-previewbar { background: rgba(255, 255, 255, 0.10); color: var(--ink-2); }
+
+/* no blur available: dense dark fills that still read as layered panes */
+@supports not ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+    .hub-card, .hub-dock-capsule, .hub-auth-card, .hub-dock-menu, .hub-composer, .hub-tree {
+        background: linear-gradient(180deg, rgba(48, 42, 64, 0.96), rgba(30, 26, 42, 0.96));
+    }
+    .hub-dock-pill { background: linear-gradient(180deg, rgba(96, 88, 118, 0.95), rgba(64, 58, 82, 0.95)); }
+}
