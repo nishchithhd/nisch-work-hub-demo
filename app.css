@@ -1883,10 +1883,10 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 @media (max-width: 1023px) { .hub-chatpage { height: calc(100dvh - 244px); } }
 
 /* the chat routes own the viewport: the document itself never scrolls there */
-/* a project tab that is not the chat scrolls the page like every other route; the
-   milestones page is the one that needs it, and the chat never does */
-html:has(.hub-shell[data-page="/chat"]), html:has(.hub-shell[data-page="/project"]):not(:has(.hub-milepage)),
-body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project"]):not(:has(.hub-milepage)) { overflow: hidden; height: 100%; }
+/* only the chat owns the viewport. Every other project tab (overview, milestones,
+   folder) scrolls the page like any other route, chosen by what the page holds. */
+html:has(.hub-shell[data-page="/chat"]), html:has(.hub-shell[data-page="/project"] .hub-chatpage),
+body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project"] .hub-chatpage) { overflow: hidden; height: 100%; }
 
 /* the ring reads as a number and nothing else; the line under it already names the measure */
 [data-page="/"] .hub-ring-label { display: none; }
