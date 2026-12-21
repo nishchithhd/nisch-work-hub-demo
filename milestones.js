@@ -259,8 +259,10 @@
         card.appendChild(label);
         card.appendChild(head);
         card.appendChild(bar);
-        card.appendChild(listEl);
+        /* the add row sits above the list, so it is never the thing the floating
+           bar covers on a phone; the list scrolls under it */
         card.appendChild(addForm);
+        card.appendChild(listEl);
         card.appendChild(note);
         el.appendChild(card);
 
