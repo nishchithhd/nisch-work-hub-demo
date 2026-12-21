@@ -1672,6 +1672,7 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 }
 .hub-ptile:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgba(24, 34, 64, 0.08), 0 14px 30px rgba(38, 54, 96, 0.10); }
 .hub-ptile-name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.hub-ptile-blocker { font-size: 12.5px; font-weight: 600; color: #a3325c; }
 .hub-ptile-code { align-self: flex-start; }
 .hub-ptile-when { font-size: 13px; color: var(--muted); }
 .hub-ptile-state { font-size: 13px; color: var(--ink-2); }
@@ -1866,7 +1867,11 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
     [data-page="/"] .hub-title { font-size: 21px; }
 }
 /* one scroll region per page: on chat routes only the thread scrolls, never the page */
-[data-page="/chat"] .hub-main, [data-page="/project"] .hub-main { padding-bottom: 8px; overflow: hidden; }
+[data-page="/chat"] .hub-main, [data-page="/project"] .hub-main:has(.hub-chatpage) { padding-bottom: 8px; overflow: hidden; }
+/* every route clears the floating bar: the last card never sits under it */
+@media (max-width: 1023px) {
+    [data-page] .hub-main:not(:has(.hub-chatpage)) { padding-bottom: 200px; }
+}
 .hub-chatpage { height: calc(100dvh - 236px); }
 @media (max-width: 1023px) { .hub-chatpage { height: calc(100dvh - 244px); } }
 
