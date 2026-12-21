@@ -1947,11 +1947,12 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 .hub-dock-capsule { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .hub-dock-pill { top: 5px; bottom: 5px; }
 .hub-dock-add { width: 48px; height: 48px; }
-/* the tabs give way before they can leave the bar: at 320 the five of them used to
-   run 50px past the capsule and cover the plus, so the last tab, not the plus, took
-   the tap. They shrink now; the active tab keeps its width so its label still fits. */
-.hub-dock-capsule .hub-tab { flex: 0 1 44px; min-width: 0; }
-.hub-dock-capsule .hub-tab.active { flex: 0 0 var(--tab-w, 76px); }
+/* the tabs fill the bar between them: four icon slots share what the selected tab
+   leaves, and the selected tab is sized by its own label plus padding, so the pill
+   always has room on both sides of the label and no band is left before the plus. */
+.hub-dock-capsule .hub-tab { flex: 1 1 0; min-width: 0; }
+.hub-dock-capsule .hub-tab.active { flex: 0 0 auto; padding: 0 14px; }
+.hub-dock-capsule .hub-tab.active .hub-tab-label { max-width: none; }
 /* the lens is painted on the tab that owns it. The lens element is placed from a
    fixed 44px stride, which drifts once the tabs take their real width: at 390 the
    pill sat 32px left of Settings, half under the tab beside it. Painting the active
