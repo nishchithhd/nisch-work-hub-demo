@@ -1407,3 +1407,17 @@ body, .hub-stage {
 }
 .hub-info-close { display: none; }
 @media (max-width: 1023px) { .hub-info.is-sheet .hub-info-close { display: block; } }
+
+/* the page transition leaves a transform behind, which would trap a fixed
+   sheet inside the page box; while the details sheet is open the page layer
+   drops its transform so the sheet is placed against the viewport */
+.hub-stage:has(.hub-info.is-sheet) .hub-page { animation: none !important; transform: none !important; }
+@media (max-width: 1023px) {
+    .hub-info.is-sheet { z-index: 400; }
+    .hub-info.is-sheet::before {
+        content: ''; position: fixed; inset: 0; z-index: -1;
+        background: rgba(18, 24, 38, 0.30);
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+    }
+}
