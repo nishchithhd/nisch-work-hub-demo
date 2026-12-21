@@ -135,10 +135,88 @@
         return stop;
     }
 
+
+    /* One thread, read as it is: every message with its replies, newest last. */
+    function merge(messages, reps) {
+        var byId = {};
+        for (var i = 0; i < reps.length; i++) {
+            var r = reps[i];
+            (byId[r.messageId] = byId[r.messageId] || []).push(r);
+        }
+        return messages
+            .filter(function (m) { return m && typeof m.text === "string" && m.text !== ""; })
+            .sort(function (a, b) { return (Number(a.sentAt) || 0) - (Number(b.sentAt) || 0); })
+            .map(function (m) {
+                var list = (byId[m.id] || []).filter(function (r) { return r.text; });
+                list.sort(function (a, b) { return (Number(a.sentAt) || 0) - (Number(b.sentAt) || 0); });
+                return { id: m.id, text: m.text, at: m.at || "", sentAt: Number(m.sentAt) || 0, replies: list };
+            });
+    }
+
+    function messages(code) {
+        if (!ready()) return Promise.reject(new Error("no-config"));
+        return fetch(url(threadPath(code) + "/messages", "pageSize=200"), { cache: "no-store" })
+            .then(function (r) {
+                if (!r.ok) throw new Error("read-" + r.status);
+                return r.json();
+            })
+            .then(function (data) { return (data.documents || []).map(fromDoc); });
+    }
+
+    /* The standing listener. Firestore's own onSnapshot when the client is
+       loaded; the same merged thread from short reads when it is not, so the
+       page still shows what is in the thread instead of giving up. */
+    function watch(code, onChange, onError) {
+        var stopped = false;
+        var timer = null;
+        var fails = 0;
+        var sdk = null;
+        try {
+            if (window.firebase && window.firebase.initializeApp) {
+                if (!watch._app) watch._app = window.firebase.initializeApp({ apiKey: CFG.apiKey, projectId: CFG.projectId });
+                sdk = window.firebase.firestore(watch._app);
+            }
+        } catch (e) { sdk = null; }
+        if (sdk) {
+            var base = threadPath(code).replace(/^\//, "");
+            var msgs = null;
+            var reps = null;
+            function emit() { if (msgs && reps && !stopped) onChange(merge(msgs, reps)); }
+            var un1 = sdk.collection(base + "/messages").onSnapshot(function (snap) {
+                msgs = snap.docs.map(function (d) { var o = d.data(); o.id = d.id; return o; });
+                emit();
+            }, function (e) { if (!stopped && onError) onError(e); });
+            var un2 = sdk.collection(base + "/replies").onSnapshot(function (snap) {
+                reps = snap.docs.map(function (d) { var o = d.data(); o.id = d.id; return o; });
+                emit();
+            }, function (e) { if (!stopped && onError) onError(e); });
+            return function () { stopped = true; un1(); un2(); };
+        }
+        function tick() {
+            if (stopped) return;
+            Promise.all([messages(code), replies(code)]).then(function (res) {
+                if (stopped) return;
+                fails = 0;
+                onChange(merge(res[0], res[1]));
+                timer = window.setTimeout(tick, CFG.pollMs || 2500);
+            }).catch(function () {
+                if (stopped) return;
+                fails++;
+                if (fails >= 3 && onError) onError(new Error("unreachable"));
+                timer = window.setTimeout(tick, 4000);
+            });
+        }
+        tick();
+        return function () { stopped = true; if (timer) window.clearTimeout(timer); };
+    }
+
     window.NWHRelay = {
         ready: ready,
         send: send,
         replies: replies,
+        messages: messages,
+        watch: watch,
+        merge: merge,
         awaitReply: awaitReply,
         now: now
     };
