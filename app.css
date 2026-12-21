@@ -1798,3 +1798,13 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 @media (max-width: 1023px) {
     [data-page="/agents"] .hub-main { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* agents at desktop: the team cards sit in a grid across the content width */
+@media (min-width: 1024px) {
+    [data-page="/agents"] .hub-main { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+    [data-page="/agents"] .hub-main > .hub-card:first-child { grid-column: 1 / -1; }
+}
+/* the rail ends where its facts end, and the count bar only shows a real proportion */
+[data-page="/agents"] .hub-rail { align-self: start; height: auto; }
+[data-page="/agents"] .hub-rail .hub-progress { display: none; }
+[data-page="/agents"] .hub-rail::after { content: "19 seats: 3 in Instinct, 4 in Design, 5 in Development, 4 in Marketing, 3 in Security."; display: block; margin-top: 14px; font-size: 13px; line-height: 1.5; color: #6b6b76; }
