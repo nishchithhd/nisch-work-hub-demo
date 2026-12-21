@@ -1757,3 +1757,14 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 .hub-main > .hub-card, .hub-main > .hub-ringcard { overflow: hidden; }
 .hub-chatpage--company .hub-chatcol, .hub-chatpage--company .hub-chatcol > .hub-card { width: 100%; flex: 1 1 100%; }
 .hub-card.is-accent :is(.hub-seat-line, .hub-seat-block, .hub-seat-key, .hub-seat-val, .hub-seat-team) { min-width: 0; overflow-wrap: anywhere; }
+
+/* the chat route does not scroll as a page: the column is fixed to the viewport, only the messages scroll */
+[data-page="/project"] .hub-main, [data-page="/chat"] .hub-main { overflow: hidden; }
+.hub-chatpage { height: calc(100dvh - 208px); min-height: 320px; }
+@media (max-width: 1023px) { .hub-chatpage { height: calc(100dvh - 268px); } }
+.hub-chatcol { height: 100%; min-height: 0; }
+.hub-chatcol .hub-card { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+.hub-chatcol .hub-card > .hub-chat { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.hub-chatcol .hub-thread { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 8px; }
+.hub-chatcol .hub-chat-empty { flex: 1 1 auto; min-height: 0; }
+.hub-chatcol .hub-composer { position: sticky; bottom: 0; flex: 0 0 auto; margin-top: 10px; }
