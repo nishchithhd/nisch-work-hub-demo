@@ -1629,8 +1629,8 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 
 /* one grid: every tile in a row closes level, and the page ends in air */
 @media (min-width: 768px) {
-    .hub-main { align-items: stretch; }
-    .hub-main > .hub-card, .hub-main > .hub-ringcard { height: 100%; align-self: stretch; }
+    .hub-main { align-items: start; }
+    .hub-main > .hub-card, .hub-main > .hub-ringcard { height: auto; }
 }
 .hub-main { padding-bottom: 176px; }
 @media (min-width: 1024px) { .hub-main { padding-bottom: 40px; } }
@@ -1848,5 +1848,5 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 }
 /* one scroll region per page: on chat routes only the thread scrolls, never the page */
 [data-page="/chat"] .hub-main, [data-page="/project"] .hub-main { padding-bottom: 8px; overflow: hidden; }
-.hub-chatpage { height: calc(100dvh - 224px); }
-@media (max-width: 1023px) { .hub-chatpage { height: calc(100dvh - 232px); } }
+.hub-chatpage { height: calc(100dvh - 236px); }
+@media (max-width: 1023px) { .hub-chatpage { height: calc(100dvh - 244px); } }
