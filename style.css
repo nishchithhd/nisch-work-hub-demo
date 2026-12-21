@@ -567,3 +567,12 @@ a.hub-btn { display: inline-flex; align-items: center; justify-content: center; 
 }
 .hub-project-name .hub-row-title { font-size: 16px; font-weight: 600; }
 .hub-switchbar--project { margin: 0 0 14px; }
+
+/* a project's own folder head, and an agent's own thread */
+.hub-folder-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.hub-folder-head .hub-body { margin: 0; }
+.hub-agentchat { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(20, 20, 26, 0.08); }
+.hub-agentchat .hub-thread { margin: 8px 0 10px; }
+@media (max-width: 720px) {
+    .hub-folder-head { flex-direction: column; align-items: stretch; }
+}
