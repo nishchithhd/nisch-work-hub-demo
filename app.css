@@ -1509,7 +1509,8 @@ body, .hub-stage {
     will-change: auto !important;
 }
 @media (max-width: 1023px) {
-    .hub-info.is-sheet { z-index: 400; }
+    /* the sheet sits behind the floating dock, so the bar stays on top of it */
+    .hub-info.is-sheet { z-index: 20; }
     /* the dim behind the sheet is a shadow spread, not a negative-z pseudo: a
        negative-z child paints above its parent's own background, which is what put
        the page on top of the sheet's text. A shadow is painted behind it. */
@@ -2185,3 +2186,62 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
     .hub-info.is-sheet { gap: 14px; }
     .hub-info.is-sheet .hub-srow { grid-template-columns: minmax(76px, 36%) minmax(0, 1fr); }
 }
+
+/* the sheet is a panel, not a card: it is anchored to the bottom edge at every width
+   and for every content height, rounded at the top only, and its content clears the
+   floating dock so nothing hides behind it */
+@media (max-width: 1023px) {
+    .hub-info.is-sheet {
+        bottom: 0;
+        border-radius: 26px 26px 0 0;
+        padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+        max-height: min(78vh, calc(100vh - 130px));
+    }
+    /* the Close row fades out at its foot, so a row scrolling under it is never
+       sliced mid-line at a hard edge */
+    .hub-info.is-sheet .hub-info-close {
+        padding: 13px 0 20px;
+        background: linear-gradient(#fbfafd 0%, #fbfafd 58%, rgba(251, 250, 253, 0) 100%);
+        box-shadow: none;
+        border-radius: 26px 26px 0 0;
+    }
+}
+
+/* 1. the details sheet fits the viewport at every width: border-box so the padding is
+      inside the cap, and the cap measured against the visible viewport, so the sheet's
+      own body scrolls instead of the sheet running off the bottom of the screen */
+@media (max-width: 1023px) {
+    .hub-info.is-sheet {
+        box-sizing: border-box;
+        max-height: calc(100dvh - 88px);
+        height: auto;
+    }
+}
+@supports not (height: 100dvh) {
+    @media (max-width: 1023px) {
+        .hub-info.is-sheet { max-height: calc(100vh - 88px); }
+    }
+}
+
+/* 2. an empty project chat is compact: the page stops reserving a full screen of
+      height, so the card ends where its content ends and the composer follows it */
+@media (max-width: 1023px) {
+}
+
+/* 3. the plus sheet reads on any surface: its own fill and its own text colours, so a
+      white label never lands on a white card and a selected row keeps its contrast */
+.hub-dock-menu { background: #ffffff; box-shadow: 0 18px 44px rgba(18, 24, 38, 0.22), inset 0 0 0 1px rgba(24, 34, 64, 0.08); }
+.hub-dock-menu-item { color: #191532; }
+.hub-dock-menu-item .hub-tab-icon { color: #6f6a86; }
+.hub-dock-menu-item.active { background: #ebe5fc; color: #191532; }
+.hub-dock-menu-item.active .hub-tab-icon { color: #4c3ca8; }
+
+/* Empty project chat: the card ends where its content ends, the composer
+   follows it. :has() cannot nest, so the hook is the empty-state element
+   itself (rendered only when the thread has no messages). */
+.hub-chatpage:has(.hub-chat-empty) { height: auto; min-height: 0; }
+.hub-chatpage:has(.hub-chat-empty) .hub-chatcol,
+.hub-chatpage:has(.hub-chat-empty) .hub-chatcol .hub-card { height: auto; min-height: 0; flex: 0 0 auto; }
+.hub-chatpage:has(.hub-chat-empty) .hub-chat { flex: 0 0 auto; min-height: 0; }
+.hub-chatpage:has(.hub-chat-empty) .hub-thread:empty { display: none; }
+.hub-chatpage:has(.hub-chat-empty) .hub-composer { margin-top: 14px; }
