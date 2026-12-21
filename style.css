@@ -1491,3 +1491,28 @@ body, .hub-stage {
 [data-page="/settings"] .hub-main > .hub-card:has(.hub-ladder)::after {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0 48%, rgba(140, 118, 246, 0.92) 50%, rgba(168, 148, 250, 0.92) 100%);
 }
+
+/* type: the stack is declared here, never left to the browser default */
+:root {
+    --ds-font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    --ds-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+body, .hub-shell, button, input, textarea, select { font-family: var(--ds-font-text); }
+.hub-title, .hub-h2, .hub-row-title, .hub-seat-name, .hub-info-title, .hub-info-stat-value { font-family: var(--ds-font-text); font-feature-settings: 'kern' 1, 'liga' 1; }
+
+/* one real grid: equal columns, each row closing on its own baseline, rows
+   sized by content so no tile carries an empty field */
+@media (min-width: 768px) {
+    .hub-main { align-items: stretch; grid-auto-rows: minmax(min-content, auto); }
+    .hub-main > .hub-card, .hub-main > .hub-ringcard { height: 100%; }
+}
+@media (min-width: 1280px) {
+    .hub-body, .hub-msg-body { font-size: 15.5px; line-height: 1.55; }
+    .hub-row-title { font-size: 15px; }
+    .hub-row-meta, .hub-note, .hub-aside { font-size: 13px; }
+    .hub-label, .hub-eyebrow { font-size: 11.5px; }
+    .hub-h2 { font-size: 20px; }
+}
+/* the right-panel bars read as measures, not dividers */
+.hub-info-bar { height: 8px; background: rgba(24, 34, 64, 0.09); border-radius: 999px; }
+.hub-info-bar span { border-radius: 999px; }
