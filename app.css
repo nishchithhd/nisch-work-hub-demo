@@ -2314,3 +2314,7 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
   .hub-rows .hub-row .hub-row-end{flex:0 0 100%;flex-direction:row;justify-content:space-between;align-items:baseline;text-align:left;margin-top:4px}
   .hub-rows .hub-row .hub-row-end .hub-row-meta{text-align:left}
 }
+/* at 320 the chat thread was a 69px slit: the composer left room for one clipped message */
+@media (max-width:359px){
+  .hub-thread{min-height:190px}
+}
