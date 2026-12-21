@@ -2276,3 +2276,13 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 [data-page="/"] .hub-main > .hub-card:has(.hub-props) .hub-label,
 [data-page="/"] .hub-main > .hub-card:has(.hub-props) .hub-row-meta { color: var(--muted); }
 [data-page="/"] .hub-main > .hub-card:has(.hub-props) .hub-btn-primary { background: #4c3ca8; color: #fff; }
+
+/* The proposal's No must read as a control, not a blank pill, and on a narrow
+   phone the decision sits under the summary rather than squeezing it. */
+.hub-card:has(.hub-props) .hub-btn:not(.hub-btn-primary) { background: #efedf6; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(27,32,48,0.10); }
+@media (max-width: 430px) {
+  .hub-card:has(.hub-props) .hub-row { flex-wrap: wrap; }
+  .hub-card:has(.hub-props) .hub-row-end { width: 100%; margin-top: 10px; }
+  .hub-card:has(.hub-props) .hub-row-end > div { width: 100%; display: flex; gap: 8px; }
+  .hub-card:has(.hub-props) .hub-row-end button { flex: 1 1 0; }
+}
