@@ -2297,3 +2297,6 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 .hub-brief-doc ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-2); }
 .hub-brief-doc li { margin: 3px 0; }
 .hub-brief-doc b { color: var(--ink); font-weight: 620; }
+
+/* 2026-12-21: no word may split at a line end, anywhere on the hub */
+*{hyphens:none !important;-webkit-hyphens:none !important;-ms-hyphens:none !important;}

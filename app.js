@@ -110,7 +110,7 @@ var _s=_.default.useState(null),saved=_s[0],setSaved=_s[1];
 var _i=_.default.useState(""),inp=_i[0],setInp=_i[1];
 var _m=_.default.useState(""),msg=_m[0],setMsg=_m[1];
 _.default.useEffect(function(){
-fetch(BASE+"/settings",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+fetch(BASE+"/settings/wait",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
 var v=j&&j.fields&&j.fields.waitMinutes?j.fields.waitMinutes.stringValue:"";
 setSaved(v||"not set"); setInp(v||"30");
 }).catch(function(){setSaved("not set");setInp("30")});
@@ -119,7 +119,7 @@ function save(){
 var m=Number(inp);
 if(!m||m<5||m>1440){setMsg("Give it between 5 and 1440 minutes.");return}
 setMsg("Saving...");
-fetch(BASE+"/settings?updateMask.fieldPaths=waitMinutes",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"projects/nwh-relay/databases/(default)/documents/threads/hub/settings",fields:{waitMinutes:{stringValue:String(m)}}})})
+fetch(BASE+"/settings/wait?updateMask.fieldPaths=waitMinutes",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"projects/nwh-relay/databases/(default)/documents/threads/hub/settings/wait",fields:{waitMinutes:{stringValue:String(m)}}})})
 .then(function(r){if(!r.ok)throw new Error("settings-"+r.status);return fetch(BASE+"/proposals?pageSize=50",{cache:"no-store"})})
 .then(function(r){return r.json()})
 .then(function(j){
