@@ -1,0 +1,35 @@
+/* The shell is cached so the app opens without a connection and shows the last
+   state it had, rather than a browser error. Data still comes from Firestore;
+   when that read fails the page keeps what it last drew. */
+var CACHE = "nish-shell-v6";
+var SHELL = [
+  "./", "index.html", "app.css?v=37", "app.js?v=49", "relay.js?v=3",
+  "relay-config.js?v=1", "config.js?v=36", "milestones.js?v=6",
+  "inter-latin-400-normal.woff2", "inter-latin-500-normal.woff2", "inter-latin-600-normal.woff2",
+  "icon-192.png", "icon-512.png", "manifest.webmanifest"
+];
+self.addEventListener("install", function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL).catch(function () {}); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.map(function (k) { return k === CACHE ? null : caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener("fetch", function (e) {
+  var req = e.request;
+  if (req.method !== "GET") return;
+  var url = new URL(req.url);
+  if (url.origin !== location.origin) return;         /* Firestore and fonts stay live */
+  if (req.mode === "navigate") {
+    e.respondWith(fetch(req).catch(function () { return caches.match("index.html"); }));
+    return;
+  }
+  e.respondWith(caches.match(req).then(function (hit) {
+    return hit || fetch(req).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      return res;
+    }).catch(function () { return hit; });
+  }));
+});

@@ -1445,7 +1445,7 @@ body, .hub-stage {
     }
     .hub-info.is-sheet > * { flex: 0 0 auto; width: 100%; min-width: 0; }
     .hub-info.is-sheet .hub-info-close { align-self: flex-end; width: auto; }
-    .hub-info.is-sheet .hub-info-head { flex-wrap: wrap; gap: 6px; }
+    .hub-info.is-sheet .hub-info-head { flex-wrap: nowrap; gap: 6px; }
     .hub-info.is-sheet .hub-info-stats { display: flex; flex-direction: column; gap: 8px; }
     /* the rows were laid out as plain blocks, so a label and its value ran together
        as one word; each pair is a flex row now, the value held to the right and
@@ -1467,6 +1467,35 @@ body, .hub-stage {
     .hub-info.is-sheet .hub-info-stat-label,
     .hub-info.is-sheet .hub-info-stat-value { display: block; }
     .hub-info.is-sheet .hub-info-foot-row { display: block; }
+}
+
+/* the sheet scrolls inside itself: the surface and its rounded top stay put, the
+   body moves under a pinned Close row, and a long sheet (Code, Stage, Blocker,
+   Seat, Tags, Pinned items) is readable down to its last line instead of ending at
+   the edge of the screen with a row cut in half */
+@media (max-width: 1023px) {
+    .hub-info.is-sheet {
+        overflow-y: auto; overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        padding-bottom: max(26px, env(safe-area-inset-bottom, 0px));
+        max-height: min(70vh, calc(100vh - 200px));
+    }
+    /* the Close row is the sheet's own top edge: it holds still while the body
+       scrolls under it, so the control is always reachable and the rounded top of
+       the surface never moves */
+    .hub-info.is-sheet { padding-top: 0; }
+    .hub-info.is-sheet .hub-info-close {
+        position: sticky; top: 0; z-index: 3;
+        align-self: stretch; width: 100%; text-align: right;
+        margin: 0; padding: 13px 0 10px;
+        background: #fbfafd;
+        border-radius: 24px 24px 0 0;
+        box-shadow: 0 8px 10px -8px rgba(18, 24, 38, 0.20);
+    }
+    .hub-info.is-sheet .hub-info-title { flex: 1 1 auto; min-width: 0; }
+    .hub-info.is-sheet .hub-info-more { flex: 0 0 auto; }
 }
 
 /* the page transition leaves a transform behind, which would trap a fixed
