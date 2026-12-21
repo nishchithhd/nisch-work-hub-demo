@@ -2154,3 +2154,34 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
         margin-right: 2px;
     }
 }
+
+/* the details panel as a table: a mono uppercase label over one card per group,
+   rows divided by hairlines inside the card, the label left and its value right on
+   a shared edge so the values read down as a column. A group with nothing in it is
+   not rendered at all, and no card exists just to hold a single number. */
+.hub-info-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.hub-sec { display: block; }
+.hub-sec-label {
+    margin: 0 0 6px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--faint);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.hub-sec-card {
+    background: #fff; border-radius: 14px; overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(24, 34, 64, 0.07);
+}
+.hub-srow {
+    display: grid; grid-template-columns: minmax(84px, 40%) minmax(0, 1fr);
+    column-gap: 12px; align-items: baseline; padding: 10px 13px;
+}
+.hub-srow + .hub-srow { border-top: 1px solid rgba(24, 34, 64, 0.08); }
+.hub-srow-k { font-size: 12.5px; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+.hub-srow-v {
+    font-size: 12.5px; font-weight: 600; color: var(--ink);
+    text-align: right; min-width: 0; overflow-wrap: anywhere;
+}
+.hub-sec-card-tags { padding: 11px 13px; }
+@media (max-width: 1023px) {
+    .hub-info.is-sheet { gap: 14px; }
+    .hub-info.is-sheet .hub-srow { grid-template-columns: minmax(76px, 36%) minmax(0, 1fr); }
+}
