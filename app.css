@@ -1426,19 +1426,65 @@ body, .hub-stage {
 }
 .hub-info-close { display: none; }
 @media (max-width: 1023px) { .hub-info.is-sheet .hub-info-close { display: block; } }
+/* the details sheet: a surface of its own and one column that cannot collide.
+   It was laid out as a row, so its blocks sat side by side and squeezed into each
+   other, and it had no fill of its own, so the page underneath read through the
+   text. The blur stays as the backdrop; the sheet itself is opaque. */
+@media (max-width: 1023px) {
+    .hub-info.is-sheet {
+        flex-direction: column;
+        gap: 10px;
+        background: #fbfafd;
+        -webkit-backdrop-filter: blur(26px) saturate(160%);
+        backdrop-filter: blur(26px) saturate(160%);
+        box-shadow:
+            0 0 0 100vmax rgba(18, 24, 38, 0.30),
+            0 -18px 50px rgba(24, 34, 64, 0.18),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9),
+            inset 0 0 0 1px rgba(24, 34, 64, 0.06);
+    }
+    .hub-info.is-sheet > * { flex: 0 0 auto; width: 100%; min-width: 0; }
+    .hub-info.is-sheet .hub-info-close { align-self: flex-end; width: auto; }
+    .hub-info.is-sheet .hub-info-head { flex-wrap: wrap; gap: 6px; }
+    .hub-info.is-sheet .hub-info-stats { display: flex; flex-direction: column; gap: 8px; }
+    /* the rows were laid out as plain blocks, so a label and its value ran together
+       as one word; each pair is a flex row now, the value held to the right and
+       wrapping under the label when it is long */
+    .hub-info.is-sheet .hub-info-props li {
+        display: flex; flex-wrap: wrap; align-items: baseline;
+        justify-content: space-between; column-gap: 10px; row-gap: 2px;
+        overflow-wrap: anywhere;
+    }
+    .hub-info.is-sheet .hub-info-props strong { display: block; }
+    .hub-info.is-sheet .hub-info-props strong {
+        text-align: right; margin-left: auto; min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+    }
+    .hub-info.is-sheet .hub-info-block,
+    .hub-info.is-sheet .hub-info-foot,
+    .hub-info.is-sheet .hub-info-title { overflow-wrap: anywhere; }
+    .hub-info.is-sheet .hub-info-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hub-info.is-sheet .hub-info-block-title { display: block; margin: 10px 0 6px; }
+    .hub-info.is-sheet .hub-info-stat-label,
+    .hub-info.is-sheet .hub-info-stat-value { display: block; }
+    .hub-info.is-sheet .hub-info-foot-row { display: block; }
+}
 
 /* the page transition leaves a transform behind, which would trap a fixed
    sheet inside the page box; while the details sheet is open the page layer
    drops its transform so the sheet is placed against the viewport */
-.hub-stage:has(.hub-info.is-sheet) .hub-page { animation: none !important; transform: none !important; }
+.hub-stage:has(.hub-info.is-sheet) .hub-page {
+    animation: none !important; transform: none !important;
+    /* will-change also makes a containing block, which traps a fixed sheet inside
+       the page box: the sheet then sits thousands of pixels down the page instead of
+       over it. Clearing it is what lets the sheet reach the viewport. */
+    will-change: auto !important;
+}
 @media (max-width: 1023px) {
     .hub-info.is-sheet { z-index: 400; }
-    .hub-info.is-sheet::before {
-        content: ''; position: fixed; inset: 0; z-index: -1;
-        background: rgba(18, 24, 38, 0.30);
-        -webkit-backdrop-filter: blur(2px);
-        backdrop-filter: blur(2px);
-    }
+    /* the dim behind the sheet is a shadow spread, not a negative-z pseudo: a
+       negative-z child paints above its parent's own background, which is what put
+       the page on top of the sheet's text. A shadow is painted behind it. */
+    .hub-info.is-sheet::before { content: none; }
 }
 
 /* the shell fills the window: the rails run the full column and the centre
@@ -2066,3 +2112,16 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
     border-radius: 14px; box-shadow: 0 8px 22px rgba(38, 54, 96, 0.16);
 }
 .hub-msg-you .hub-msg-media img.hub-shot { box-shadow: 0 10px 26px rgba(96, 74, 214, 0.26); }
+
+/* the app's name is the header's left anchor on a phone, in the header's own type.
+   The desktop header already carries it in its breadcrumb, so this only fills the
+   phone, where the breadcrumb is a back chip. */
+@media (max-width: 899px) {
+    .hub-topbar::before {
+        content: "Nish";
+        flex: 0 0 auto;
+        font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1;
+        color: var(--ink);
+        margin-right: 2px;
+    }
+}

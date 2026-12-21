@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbe2cb">
-<title>Nisch Work Hub</title>
-<link rel="stylesheet" href="app.css?v=30">
+<title>Nish</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nish">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="stylesheet" href="app.css?v=35">
 </head>
 <body>
 <div id="root"></div>
@@ -16,5 +22,40 @@
 <script src="relay.js?v=3"></script>
 <script src="milestones.js?v=3"></script>
 <script src="app.js?v=49"></script>
+<script>
+if ("serviceWorker" in navigator) { addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
+</script>
+<script>
+/* The header reserves its own height instead of trusting a constant: if the bar is
+   ever taller than the space the content left for it (a wrapped row, a larger system
+   font, a narrow phone), the first block is pushed down by exactly the difference.
+   When the flow is already right this writes nothing, so no page gains a gap. */
+(function () {
+  var last = null;
+  function fit() {
+    var bar = document.querySelector(".hub-topbar");
+    var head = document.querySelector(".hub-head");
+    if (!bar || !head) return;
+    var b = bar.getBoundingClientRect(), h = head.getBoundingClientRect();
+    var need = Math.ceil(b.bottom - h.top);
+    var value = need > 0 ? (need + 4) + "px" : "";
+    if (value === last) return;
+    last = value;
+    head.style.marginTop = value;
+  }
+  function queue() { requestAnimationFrame(fit); }
+  addEventListener("resize", queue);
+  addEventListener("orientationchange", queue);
+  addEventListener("load", queue);
+  document.addEventListener("DOMContentLoaded", queue);
+  try { new MutationObserver(queue).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(queue);
+    var watch = function () { var t = document.querySelector(".hub-topbar"); if (t) ro.observe(t); };
+    watch(); addEventListener("load", watch);
+  }
+  setTimeout(queue, 250); setTimeout(queue, 1000); setTimeout(queue, 2500);
+})();
+</script>
 </body>
 </html>
