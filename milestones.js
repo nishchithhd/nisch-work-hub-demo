@@ -10,13 +10,68 @@
     var ROOT = "https://firestore.googleapis.com/v1/projects/" + (CFG.projectId || "") +
         "/databases/(default)/documents";
 
-    /* t: title, d: date (only where the record gives one), done: met or open */
+    /* t: title, d: date (only where the record gives one), done: met or open,
+       p: the phase it belongs to, po: the phase's place in the order, s: "now" when
+       the record shows it under way. A project's seeds are its feature history, so
+       they carry a version: a newer set replaces an older one on the next open. */
+    var SEED_V = 2;
     var SEEDS = {
         ADK: [
-            { t: "v1 rebuild live on Render", d: "2026-10-18", done: true },
-            { t: "Content and pricing frozen; paste and category-reuse fixes live", d: "2026-12-12", done: true },
-            { t: "Close the domain switch to alphadentkart.com", d: "", done: false },
-            { t: "One real Razorpay payment through the live store", d: "", done: false }
+            /* the whole record, in the order it happened: every phase from the first
+               custom build to today, with the features inside each phase. Written from
+               the project's own workstream (alphadentkart-delivery) and its states. */
+            { t: "Custom build on the Railway preview, through Part 15", d: "2026-10-02", done: true, p: "1. Custom build, 2 to 12 Oct", po: 1 },
+            { t: "Client data synced into the custom build", d: "2026-10-02", done: true, p: "1. Custom build, 2 to 12 Oct", po: 1 },
+            { t: "Client rejected it; a fresh v1 agreed", d: "2026-10-12", done: true, p: "1. Custom build, 2 to 12 Oct", po: 1 },
+
+            { t: "Fresh v1 rebuilt end to end", d: "2026-10-14", done: true, p: "2. v1 rebuild, 12 to 14 Oct", po: 2 },
+            { t: "Catalogue and pricing loaded: 2,836 products", d: "2026-10-14", done: true, p: "2. v1 rebuild, 12 to 14 Oct", po: 2 },
+
+            { t: "Redesign, policy pages, Homepage Studio, promo banners", d: "2026-10-17", done: true, p: "3. Launch on Render, 17 to 21 Oct", po: 3 },
+            { t: "Product images copied to R2", d: "2026-10-20", done: true, p: "3. Launch on Render, 17 to 21 Oct", po: 3 },
+            { t: "Customer admin and WordPress order import", d: "2026-10-21", done: true, p: "3. Launch on Render, 17 to 21 Oct", po: 3 },
+            { t: "v1 release live on Render", d: "2026-10-21", done: true, p: "3. Launch on Render, 17 to 21 Oct", po: 3 },
+            { t: "Admin redesign and the alphadentkart-v2 repo", d: "2026-10-21", done: true, p: "3. Launch on Render, 17 to 21 Oct", po: 3 },
+
+            { t: "Supplier portal", d: "", done: true, p: "4. Supplier portal and stability, 23 Oct to 5 Nov", po: 4 },
+            { t: "Audit fixes from the security pass", d: "", done: true, p: "4. Supplier portal and stability, 23 Oct to 5 Nov", po: 4 },
+            { t: "Order emails", d: "", done: true, p: "4. Supplier portal and stability, 23 Oct to 5 Nov", po: 4 },
+            { t: "Delivery selector and the Sunday rule", d: "", done: true, p: "4. Supplier portal and stability, 23 Oct to 5 Nov", po: 4 },
+            { t: "Supplier removal with two-step confirmation", d: "", done: true, p: "4. Supplier portal and stability, 23 Oct to 5 Nov", po: 4 },
+            { t: "Buyer sign-in repaired", d: "", done: true, p: "4. Supplier portal and stability, 23 Oct to 5 Nov", po: 4 },
+            { t: "Variant fixes deployed", d: "2026-11-04", done: true, p: "4. Supplier portal and stability, 23 Oct to 5 Nov", po: 4 },
+            { t: "Stock and inventory batch deployed", d: "2026-11-05", done: true, p: "4. Supplier portal and stability, 23 Oct to 5 Nov", po: 4 },
+            { t: "Railway production move", d: "", done: false, p: "4. Supplier portal and stability, 23 Oct to 5 Nov", po: 4 },
+
+            { t: "Colour on all six Why cards", d: "", done: true, p: "5. Client admin requests, 6 to 20 Nov", po: 5 },
+            { t: "Variation additional images", d: "", done: true, p: "5. Client admin requests, 6 to 20 Nov", po: 5 },
+            { t: "Specifications split", d: "", done: true, p: "5. Client admin requests, 6 to 20 Nov", po: 5 },
+            { t: "Quantity discount tiers", d: "", done: true, p: "5. Client admin requests, 6 to 20 Nov", po: 5 },
+            { t: "Mobile polish across the pages", d: "", done: true, p: "5. Client admin requests, 6 to 20 Nov", po: 5 },
+            { t: "Six-section product content rollout", d: "2026-11-20", done: true, p: "5. Client admin requests, 6 to 20 Nov", po: 5 },
+            { t: "Boxed brand section", d: "", done: false, p: "5. Client admin requests, 6 to 20 Nov", po: 5 },
+
+            { t: "Store restored on the client's Neon", d: "2026-11-27", done: true, p: "6. Go-live run-up, 27 Nov to 4 Dec", po: 6 },
+            { t: "Six-section content split", d: "", done: true, p: "6. Go-live run-up, 27 Nov to 4 Dec", po: 6 },
+            { t: "Go-live pre-flight", d: "", done: true, p: "6. Go-live run-up, 27 Nov to 4 Dec", po: 6 },
+            { t: "Delivery toggle and fees", d: "", done: true, p: "6. Go-live run-up, 27 Nov to 4 Dec", po: 6 },
+            { t: "Notify me on out-of-stock products", d: "2026-12-04", done: true, p: "6. Go-live run-up, 27 Nov to 4 Dec", po: 6 },
+
+            { t: "Backup and restore", d: "2026-12-07", done: true, p: "7. Delivery run, 7 to 12 Dec", po: 7 },
+            { t: "Content and pricing frozen", d: "", done: true, p: "7. Delivery run, 7 to 12 Dec", po: 7 },
+            { t: "Final process order", d: "", done: true, p: "7. Delivery run, 7 to 12 Dec", po: 7 },
+            { t: "Paste fix live", d: "2026-12-11", done: true, p: "7. Delivery run, 7 to 12 Dec", po: 7 },
+            { t: "Category already-exists fix live", d: "2026-12-12", done: true, p: "7. Delivery run, 7 to 12 Dec", po: 7 },
+            { t: "Special shipping branch, built and waiting on his deploy", d: "", done: false, s: "now", p: "7. Delivery run, 7 to 12 Dec", po: 7 },
+
+            { t: "Read-only owner monitor live", d: "2026-12-12", done: true, p: "8. Monitoring and handover, 12 Dec to now", po: 8 },
+            { t: "Client's catalogue update watched with no interference", d: "2026-12-14", done: true, p: "8. Monitoring and handover, 12 Dec to now", po: 8 },
+            { t: "Domain switch to alphadentkart.com", d: "", done: false, p: "8. Monitoring and handover, 12 Dec to now", po: 8 },
+            { t: "One real Razorpay payment through the live store", d: "", done: false, p: "8. Monitoring and handover, 12 Dec to now", po: 8 },
+            { t: "PhonePe working on the live store", d: "", done: false, p: "8. Monitoring and handover, 12 Dec to now", po: 8 },
+            { t: "Merge the 112 duplicate categories", d: "", done: false, p: "8. Monitoring and handover, 12 Dec to now", po: 8 },
+            { t: "Full sweep for small issues across admin and storefront", d: "", done: false, p: "8. Monitoring and handover, 12 Dec to now", po: 8 },
+            { t: "Android and iOS builds", d: "", done: false, p: "8. Monitoring and handover, 12 Dec to now", po: 8 }
         ],
         ACCDO: [
             { t: "Brand and platform plan delivered", d: "2026-09-29", done: true },
@@ -286,24 +341,46 @@
                 listEl.appendChild(li);
                 return;
             }
+            /* the list reads as the project's process: the phases in the order they
+               happened, the features inside each one, and where each one stands */
+            var groups = [], byKey = {};
             rows.forEach(function (r) {
-                var li = h("li", "hub-row hub-mile" + (r.done ? " is-done" : ""));
-                var b = tick(!!r.done);
-                b.addEventListener("click", function () { toggle(r); });
-                li.appendChild(b);
-                var body = h("div", "hub-row-body");
-                body.appendChild(h("p", "hub-row-title", r.title));
-                var meta = r.date ? fmtDate(r.date) + (r.done ? " \u00b7 met" : " \u00b7 due") : (r.done ? "met, no date recorded" : "no date set");
-                body.appendChild(h("p", "hub-row-meta", meta));
-                li.appendChild(body);
-                var end = h("div", "hub-row-end");
-                var hide = h("button", "hub-mile-hide", "Hide");
-                hide.type = "button";
-                hide.title = "Hides this milestone from the list";
-                hide.addEventListener("click", function () { hideRow(r); });
-                end.appendChild(hide);
-                li.appendChild(end);
-                listEl.appendChild(li);
+                var key = r.phase || "";
+                if (!byKey[key]) {
+                    byKey[key] = { title: key, po: r.po || 999, items: [] };
+                    groups.push(byKey[key]);
+                }
+                byKey[key].items.push(r);
+            });
+            groups.sort(function (a, b) { return (a.po || 999) - (b.po || 999); });
+            groups.forEach(function (g) {
+                if (g.title) {
+                    var gh = h("li", "hub-milephase");
+                    gh.appendChild(h("p", "hub-milephase-title", g.title));
+                    var gmet = g.items.filter(function (i) { return i.done; }).length;
+                    gh.appendChild(h("p", "hub-milephase-meta", gmet + " of " + g.items.length + " met"));
+                    listEl.appendChild(gh);
+                }
+                g.items.forEach(function (r) {
+                    var li = h("li", "hub-row hub-mile" + (r.done ? " is-done" : "") + (!r.done && r.now ? " is-now" : ""));
+                    var b = tick(!!r.done);
+                    b.addEventListener("click", function () { toggle(r); });
+                    li.appendChild(b);
+                    var body = h("div", "hub-row-body");
+                    body.appendChild(h("p", "hub-row-title", r.title));
+                    var state = r.done ? "met" : (r.now ? "in progress" : "pending");
+                    var meta = (r.date ? fmtDate(r.date) + " \u00b7 " : "") + state;
+                    body.appendChild(h("p", "hub-row-meta", meta));
+                    li.appendChild(body);
+                    var end = h("div", "hub-row-end");
+                    var hide = h("button", "hub-mile-hide", "Hide");
+                    hide.type = "button";
+                    hide.title = "Hides this milestone from the list";
+                    hide.addEventListener("click", function () { hideRow(r); });
+                    end.appendChild(hide);
+                    li.appendChild(end);
+                    listEl.appendChild(li);
+                });
             });
         }
 
@@ -355,6 +432,8 @@
                 date: dateInput.value || "",
                 done: false,
                 order: maxOrder + 1,
+                phase: "",
+                po: 999,
                 createdAt: Date.now()
             };
             rows.push(rec);
@@ -390,16 +469,21 @@
                 if (!alive) return;
                 var live = docs.filter(function (d) { return !d.removed; });
                 var seeded = docs.some(function (d) { return /^seed\d+$/.test(d.id); });
-                if (!live.length && !seeded && SEEDS[code] && SEEDS[code].length) {
+                var oldSeeds = docs.filter(function (d) { return /^seed\d+$/.test(d.id); })
+                    .some(function (d) { return (Number(d.seedv) || 0) < SEED_V; });
+                if (SEEDS[code] && SEEDS[code].length && (oldSeeds || (!live.length && !seeded))) {
                     /* first open of this project: write the record's own list once */
                     var writes = SEEDS[code].map(function (s, i) {
                         var id = "seed" + (i + 1);
+                        var rec = {
+                            id: id, title: s.t, date: s.d || "", done: !!s.done,
+                            phase: s.p || "", po: Number(s.po) || 0, now: s.s === "now",
+                            order: i + 1, createdAt: 0, seedv: SEED_V
+                        };
                         return write(code, id, {
-                            title: s.t, date: s.d || "", done: !!s.done,
-                            order: i + 1, createdAt: 0
-                        }).then(function () {
-                            return { id: id, title: s.t, date: s.d || "", done: !!s.done, order: i + 1, createdAt: 0 };
-                        });
+                            title: rec.title, date: rec.date, done: rec.done, order: rec.order,
+                            phase: rec.phase, po: rec.po, now: rec.now, createdAt: 0, seedv: SEED_V
+                        }).then(function () { return rec; });
                     });
                     return Promise.all(writes).then(function (made) {
                         if (!alive) return;
@@ -414,6 +498,9 @@
                         title: d.title || "",
                         date: d.date || "",
                         done: !!d.done,
+                        phase: d.phase || "",
+                        po: Number(d.po) || 0,
+                        now: !!d.now,
                         order: Number(d.order) || 0,
                         createdAt: Number(d.createdAt) || 0
                     };

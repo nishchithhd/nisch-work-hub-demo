@@ -2034,6 +2034,16 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 .hub-tick.is-done { background: #7c5cf0; box-shadow: inset 0 0 0 1.6px #7c5cf0; }
 .hub-tick:focus-visible { outline: 2px solid var(--dark); outline-offset: 2px; }
 .hub-mile.is-done .hub-row-title { color: var(--muted); }
+/* the phases: a small heading with its own count, so the list reads as the
+   project's process rather than one flat dump of features */
+.hub-milephase {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    margin: 18px 0 2px; padding: 0 2px;
+}
+.hub-milephase:first-child { margin-top: 2px; }
+.hub-milephase-title { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.hub-milephase-meta { margin: 0; font-size: 11.5px; color: var(--muted); }
+.hub-mile.is-now .hub-row-meta { color: #6f4fc4; }
 .hub-mile .hub-row-end { display: flex; align-items: center; }
 .hub-mile-hide {
     appearance: none; border: 0; background: transparent; font: inherit; font-size: 12px;
