@@ -1912,3 +1912,13 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 @media (prefers-reduced-motion: reduce) {
     .hub-dots i { animation: none; opacity: 0.55; }
 }
+
+/* the team card on Agents: the seat grid was sizing its track to max-content, so the
+   card's content ran wider than the card. Chosen by what the card holds, not by position. */
+[data-page="/agents"] .hub-main > .hub-card:has(.hub-seats) .hub-seats,
+[data-page="/agents"] .hub-main > .hub-card:has(.hub-seats) .hub-seat,
+[data-page="/agents"] .hub-main > .hub-card:has(.hub-seats) .hub-seat-body { min-width: 0; max-width: 100%; }
+[data-page="/agents"] .hub-main > .hub-card:has(.hub-seats) :is(.hub-seat-line, .hub-seat-block, .hub-seat-key, .hub-seat-val, .hub-seat-team) {
+    min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
+}
+[data-page="/agents"] .hub-main > .hub-card:has(.hub-seats) :is(.hub-seat-line, .hub-seat-block) { display: block; grid-template-columns: minmax(0, 1fr); }
