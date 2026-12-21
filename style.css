@@ -463,7 +463,7 @@ body {
 
 
 /* the page itself moves: the old view leaves while the new one arrives */
-.hub-stage { position: relative; min-height: 100vh; }
+.hub-stage { position: relative; min-height: 100vh; background: linear-gradient(158deg, #fdf1e7 0%, #f9ecf5 40%, #eeebfb 72%, #f4f2fb 100%); }
 .hub-page.is-entering { animation: hub-page-in 300ms var(--motion-settle) both; }
 .hub-page.is-leaving {
     position: absolute; top: 0; left: 0; right: 0;
@@ -474,8 +474,9 @@ body {
     to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes hub-page-out {
-    from { opacity: 1; transform: translate3d(0, 0, 0); }
-    to { opacity: 0; transform: translate3d(0, -8px, 0); }
+    0% { opacity: 1; transform: translate3d(0, 0, 0); }
+    55% { opacity: 1; transform: translate3d(0, -4px, 0); }
+    100% { opacity: 0; transform: translate3d(0, -8px, 0); }
 }
 
 html.hub-motion-off {
