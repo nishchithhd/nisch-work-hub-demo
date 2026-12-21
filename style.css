@@ -1784,3 +1784,7 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
     border-radius: 16px; background: transparent;
 }
 .hub-composer-tools { padding: 4px 6px 2px; }
+
+/* the empty state sits under the header, never centred in a void */
+.hub-chatcol .hub-chat-empty { place-content: start center; padding: 8px 0 0; }
+.hub-chatcol .hub-card { height: 100%; }
