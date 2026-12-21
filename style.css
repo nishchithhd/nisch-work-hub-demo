@@ -512,8 +512,8 @@ body {
     animation: hub-page-out 340ms var(--spring-soft) both; pointer-events: none;
 }
 @keyframes hub-page-in {
-    0% { opacity: 0; transform: translate3d(0, 2.4%, 0) scale(0.986); }
-    55% { opacity: 1; }
+    /* the arriving page is opaque from its first frame: nothing is ever empty */
+    0% { opacity: 1; transform: translate3d(0, 2.4%, 0) scale(0.986); }
     100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes hub-page-out {
