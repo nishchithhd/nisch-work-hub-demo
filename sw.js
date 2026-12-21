@@ -1,7 +1,7 @@
 /* The shell is cached so the app opens without a connection and shows the last
    state it had, rather than a browser error. Data still comes from Firestore;
    when that read fails the page keeps what it last drew. */
-var CACHE = "nish-shell-v40";
+var CACHE = "nish-shell-v41";
 var SHELL = [
   "./", "index.html", "app.css?v=54", "app.js?v=68", "relay.js?v=3",
   "relay-config.js?v=1", "config.js?v=36", "milestones.js?v=7",
