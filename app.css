@@ -1850,3 +1850,7 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 [data-page="/chat"] .hub-main, [data-page="/project"] .hub-main { padding-bottom: 8px; overflow: hidden; }
 .hub-chatpage { height: calc(100dvh - 236px); }
 @media (max-width: 1023px) { .hub-chatpage { height: calc(100dvh - 244px); } }
+
+/* the chat routes own the viewport: the document itself never scrolls there */
+html:has(.hub-shell[data-page="/chat"]), html:has(.hub-shell[data-page="/project"]),
+body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project"]) { overflow: hidden; height: 100%; }
