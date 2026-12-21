@@ -1776,7 +1776,9 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 .hub-card.is-accent :is(.hub-seat-line, .hub-seat-block, .hub-seat-key, .hub-seat-val, .hub-seat-team) { min-width: 0; overflow-wrap: anywhere; }
 
 /* the chat route does not scroll as a page: the column is fixed to the viewport, only the messages scroll */
-[data-page="/project"] .hub-main, [data-page="/chat"] .hub-main { overflow: hidden; }
+/* only the chat fills the viewport without scrolling; every other tab on the project
+   route scrolls like a normal page, chosen by what the page holds */
+[data-page="/project"] .hub-main:has(.hub-chatpage), [data-page="/chat"] .hub-main { overflow: hidden; }
 .hub-chatpage { height: calc(100dvh - 208px); min-height: 320px; }
 @media (max-width: 1023px) { .hub-chatpage { height: calc(100dvh - 268px); } }
 .hub-chatcol { height: 100%; min-height: 0; }
@@ -1881,8 +1883,10 @@ body, .hub-shell, button, input, textarea, select, .hub-title, .hub-h2, .hub-row
 @media (max-width: 1023px) { .hub-chatpage { height: calc(100dvh - 244px); } }
 
 /* the chat routes own the viewport: the document itself never scrolls there */
-html:has(.hub-shell[data-page="/chat"]), html:has(.hub-shell[data-page="/project"]),
-body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project"]) { overflow: hidden; height: 100%; }
+/* a project tab that is not the chat scrolls the page like every other route; the
+   milestones page is the one that needs it, and the chat never does */
+html:has(.hub-shell[data-page="/chat"]), html:has(.hub-shell[data-page="/project"]):not(:has(.hub-milepage)),
+body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project"]):not(:has(.hub-milepage)) { overflow: hidden; height: 100%; }
 
 /* the ring reads as a number and nothing else; the line under it already names the measure */
 [data-page="/"] .hub-ring-label { display: none; }
@@ -1925,3 +1929,63 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 [data-page="/agents"] .hub-main > .hub-card:has(.hub-seats) .hub-seats { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
 [data-page="/agents"] .hub-main > .hub-card:has(.hub-seats) .hub-seat,
 [data-page="/agents"] .hub-main > .hub-card:has(.hub-seats) .hub-seat-body { min-width: 0; max-width: 100%; }
+
+/* ==========================================================================
+   Milestones: one list per project. A tick is the whole point of the page, so
+   it is the first thing in the row; a met milestone quiets down rather than
+   disappearing. Added 2026-12-21.
+   ========================================================================== */
+.hub-milepage { display: contents; }
+/* the list is the page, so it takes the width the page has, and the rows keep a
+   reading measure instead of running the full width of a desktop */
+[data-page="/project"] .hub-milecard { grid-column: 1 / -1; }
+.hub-milecard > .hub-card-head,
+.hub-milecard > .hub-milebar,
+.hub-milecard > .hub-rows,
+.hub-milecard > .hub-mileadd,
+.hub-milecard > .hub-note { max-width: 760px; }
+.hub-milecard .hub-milebar {
+    height: 6px; border-radius: 999px; margin: 2px 0 14px; overflow: hidden;
+    background: rgba(24, 34, 64, 0.09);
+}
+.hub-milecard .hub-milebar-fill {
+    display: block; height: 100%; width: 0; border-radius: 999px;
+    background: linear-gradient(90deg, #7c5cf0, #a98bff);
+    transition: width 240ms cubic-bezier(0.3, 0.9, 0.24, 1);
+}
+.hub-milecard .hub-rows { display: flex; flex-direction: column; gap: 8px; }
+.hub-mile { align-items: flex-start; gap: 12px; }
+.hub-tick {
+    appearance: none; flex: 0 0 24px; width: 24px; height: 24px; margin: 1px 0 0; padding: 0;
+    border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.92); color: #fff;
+    box-shadow: inset 0 0 0 1.6px rgba(24, 34, 64, 0.18);
+    transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.hub-tick:hover { box-shadow: inset 0 0 0 1.6px rgba(124, 92, 240, 0.55); }
+.hub-tick:active { transform: scale(0.94); }
+.hub-tick.is-done { background: #7c5cf0; box-shadow: inset 0 0 0 1.6px #7c5cf0; }
+.hub-tick:focus-visible { outline: 2px solid var(--dark); outline-offset: 2px; }
+.hub-mile.is-done .hub-row-title { color: var(--muted); }
+.hub-mile .hub-row-end { display: flex; align-items: center; }
+.hub-mile-hide {
+    appearance: none; border: 0; background: transparent; font: inherit; font-size: 12px;
+    color: var(--faint); padding: 6px 8px; border-radius: 9px; cursor: pointer;
+}
+.hub-mile-hide:hover { color: var(--ink); background: rgba(24, 34, 64, 0.06); }
+.hub-mileadd { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.hub-mileadd-title { flex: 1 1 220px; min-width: 0; }
+.hub-mileadd-date { flex: 0 0 152px; width: 152px; }
+.hub-mileadd .hub-btn { flex: 0 0 auto; }
+@media (max-width: 639px) {
+    .hub-mileadd-title, .hub-mileadd-date, .hub-mileadd .hub-btn { flex: 1 1 100%; width: 100%; }
+    .hub-switchbar--project .hub-switchbar-item { padding: 0 6px; font-size: 12px; }
+}
+
+/* a screenshot in a thread reads at the size it was sent, and opens full size */
+.hub-msg-media a { display: inline-block; line-height: 0; }
+.hub-msg-media img.hub-shot {
+    max-width: min(320px, 100%); width: auto; height: auto; display: block;
+    border-radius: 14px; box-shadow: 0 8px 22px rgba(38, 54, 96, 0.16);
+}
+.hub-msg-you .hub-msg-media img.hub-shot { box-shadow: 0 10px 26px rgba(96, 74, 214, 0.26); }
