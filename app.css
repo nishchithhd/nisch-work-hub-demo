@@ -2322,5 +2322,5 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
   [data-page="/project"] .hub-chatpage,
   [data-page="/project"] .hub-chatcol,
   [data-page="/project"] .hub-chatcol .hub-card{height:auto !important;min-height:0 !important}
-  .hub-chatcol .hub-thread, .hub-chat .hub-thread{min-height:190px;max-height:45dvh;overflow-y:auto}
+  .hub-chatcol .hub-thread, .hub-chat .hub-thread{min-height:190px;max-height:38dvh;overflow-y:auto}
 }
