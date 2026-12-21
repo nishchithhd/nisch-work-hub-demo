@@ -1330,12 +1330,18 @@ body, .hub-stage {
     .hub-main > .hub-card, .hub-main > .hub-ringcard { height: auto; }
 }
 
-/* Home at desktop is one grid: three cards across, then everything below the full width */
+/* Home at desktop is one grid: the cards across, then everything below the full width.
+   Three across once the centre column can hold three readable cards; two across with the
+   lower cards spanning until then, so no row ever ends in a hole. */
 @media (min-width: 768px) {
+    [data-page="/"] .hub-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-page="/"] .hub-main > .hub-card:nth-of-type(2),
     [data-page="/"] .hub-main > .hub-card:last-of-type { grid-column: 1 / -1; }
 }
-@media (min-width: 768px) and (max-width: 1279px) {
-    [data-page="/"] .hub-main > .hub-card:nth-of-type(2) { grid-column: 1 / -1; }
+@media (min-width: 1440px) {
+    [data-page="/"] .hub-main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    [data-page="/"] .hub-main > .hub-card:nth-of-type(2) { grid-column: auto; }
+    [data-page="/"] .hub-main > .hub-card:last-of-type { grid-column: 1 / -1; }
 }
 
 /* the project's own switch gets a container instead of floating in a tile */
