@@ -1922,3 +1922,6 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
     min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
 }
 [data-page="/agents"] .hub-main > .hub-card:has(.hub-seats) :is(.hub-seat-line, .hub-seat-block) { display: block; grid-template-columns: minmax(0, 1fr); }
+[data-page="/agents"] .hub-main > .hub-card:has(.hub-seats) .hub-seats { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
+[data-page="/agents"] .hub-main > .hub-card:has(.hub-seats) .hub-seat,
+[data-page="/agents"] .hub-main > .hub-card:has(.hub-seats) .hub-seat-body { min-width: 0; max-width: 100%; }
