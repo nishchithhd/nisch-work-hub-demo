@@ -320,7 +320,7 @@ body {
     .hub-brand { margin-bottom: 12px; }
     .hub-nav { display: none; }
     .hub-rail-foot { display: none; }
-    .hub-main { padding: 4px 16px 108px; max-width: none; }
+    .hub-main { padding: 4px 16px 152px; max-width: none; }
     .hub-title { font-size: 28px; }
     .hub-head { flex-direction: column; gap: 12px; margin-bottom: 18px; }
     .hub-head-action { padding-top: 0; width: 100%; }
@@ -400,8 +400,8 @@ body {
     .hub-dock-add[aria-expanded="true"] svg { transform: rotate(45deg); }
 
     .hub-dock-menu {
-        position: absolute; right: 14px; bottom: calc(100% + 4px);
-        display: flex; flex-direction: column; gap: 2px; min-width: 172px; padding: 6px;
+        position: absolute; right: 14px; bottom: calc(100% + 12px);
+        display: flex; flex-direction: column; gap: 2px; min-width: 172px; padding: 8px; max-height: calc(100vh - 220px); overflow-y: auto;
         background: var(--card); border-radius: 20px; box-shadow: var(--shadow);
     }
     .hub-dock-menu-item {
