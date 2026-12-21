@@ -45,7 +45,7 @@ var m=Math.round(ms/60000);
 return m>=60?Math.floor(m/60)+"h "+(m%60)+"m left":m+"m left";
 }
 var list=(rows||[]).filter(function(r){return r.status!=="hidden"&&r.title});
-return (0,c.jsxs)("div",{children:[
+return (0,c.jsxs)("div",{className:"hub-props",children:[
 list.length===0?(0,c.jsx)("p",{className:"hub-note",children:err||"Nothing is waiting on your word."}):null,
 (0,c.jsx)("ul",{className:"hub-rows",children:list.map(function(r){
 var st=r.status||"waiting";
@@ -54,7 +54,7 @@ return (0,c.jsxs)("li",{className:"hub-row",children:[
 (0,c.jsxs)("div",{className:"hub-row-body",children:[
 (0,c.jsx)("p",{className:"hub-row-title",children:r.title}),
 (0,c.jsxs)("p",{className:"hub-row-meta",children:[r.seat||"Seat not recorded"," \xB7 ",r.code," \xB7 ",pending?("waiting since "+String(r.waitingSince).slice(11,16)+" \xB7 "+left(r)):(st==="approved"?"approved "+String(r.answeredAt).slice(11,16):st==="working"?"working since "+String(r.startedAt).slice(11,16):st==="reported"?"reported "+String(r.reportedAt).slice(11,16)+" \xB7 waiting again":st)]}),
-r.summary?(0,c.jsx)("p",{className:"hub-row-meta",children:r.summary}):null,
+r.summary?(0,c.jsx)("p",{className:"hub-row-meta hub-props-sum",children:r.summary}):null,
 st==="reported"&&r.report?(0,c.jsx)("p",{className:"hub-row-meta",children:r.report}):null,
 (0,c.jsxs)("p",{className:"hub-row-meta",children:["Record: proposed ",String(r.waitingSince).slice(11,16),r.answeredAt?" \xB7 answered "+String(r.answeredAt).slice(11,16):"",r.startedAt?" \xB7 work started "+String(r.startedAt).slice(11,16):"",r.reportedAt?" \xB7 reported "+String(r.reportedAt).slice(11,16):""]})
 ]}),

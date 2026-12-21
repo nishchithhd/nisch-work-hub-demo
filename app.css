@@ -2245,3 +2245,21 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 .hub-chatpage:has(.hub-chat-empty) .hub-chat { flex: 0 0 auto; min-height: 0; }
 .hub-chatpage:has(.hub-chat-empty) .hub-thread:empty { display: none; }
 .hub-chatpage:has(.hub-chat-empty) .hub-composer { margin-top: 14px; }
+
+/* The plus sheet's dark-glass dimming layers were painted by its own
+   ::before/::after at z-index -1, over the white fill the light sheet sets.
+   That is what made white-on-#191532 render as grey-on-grey. */
+.hub-dock-menu::before,
+.hub-dock-menu::after { background: none; box-shadow: none; }
+
+/* Seat proposals: a decision card, not a document. White surface, the accent
+   kept for the Yes action, no hyphenation on names, summary held to three lines. */
+.hub-card:has(.hub-props) { background: var(--card); color: var(--ink); }
+.hub-card:has(.hub-props)::before, .hub-card:has(.hub-props)::after { background: none; }
+.hub-card:has(.hub-props) .hub-h2 { color: var(--ink); }
+.hub-card:has(.hub-props) .hub-label { color: var(--muted); }
+.hub-card:has(.hub-props) .hub-row { background: rgba(255,255,255,0.72); }
+.hub-card:has(.hub-props) .hub-row-title { color: var(--ink); hyphens: none; -webkit-hyphens: none; overflow-wrap: break-word; word-break: normal; }
+.hub-card:has(.hub-props) .hub-row-meta { color: var(--muted); hyphens: none; -webkit-hyphens: none; }
+.hub-props-sum { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hub-card:has(.hub-props) .hub-btn-primary { background: #4c3ca8; color: #fff; }
