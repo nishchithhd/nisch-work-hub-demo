@@ -55,27 +55,66 @@
         return "/threads/" + encodeURIComponent(String(code).toLowerCase().replace(/[^a-z0-9_-]/g, "")) ;
     }
 
-    /* What he typed goes up. Resolves with the message id, or throws. */
-    function send(code, text) {
+    /* A photo is downscaled in the browser before it goes up: one Firestore
+       document stays under a megabyte, so a 4000px screenshot is re-encoded to a
+       size that still reads instead of being refused. A small image is kept as it
+       was sent, so a crisp screenshot stays crisp. */
+    function fit(dataUrl) {
+        return new Promise(function (resolve) {
+            if (!dataUrl || typeof dataUrl !== "string" || dataUrl.indexOf("data:image") !== 0) return resolve("");
+            if (dataUrl.length <= 300000) return resolve(dataUrl);
+            var img = new Image();
+            var tries = [{ m: 1000, q: 0.74 }, { m: 860, q: 0.62 }, { m: 700, q: 0.5 }];
+            var i = 0;
+            img.onload = function () {
+                var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+                if (!w || !h) return resolve(dataUrl);
+                (function step() {
+                    var t = tries[i];
+                    var s = Math.min(1, t.m / Math.max(w, h));
+                    var c = document.createElement("canvas");
+                    c.width = Math.max(1, Math.round(w * s));
+                    c.height = Math.max(1, Math.round(h * s));
+                    var ctx = c.getContext("2d");
+                    if (!ctx) return resolve(dataUrl);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(0, 0, c.width, c.height);
+                    ctx.drawImage(img, 0, 0, c.width, c.height);
+                    var out;
+                    try { out = c.toDataURL("image/jpeg", t.q); } catch (e) { return resolve(dataUrl); }
+                    i++;
+                    if (out.length > 620000 && i < tries.length) return step();
+                    resolve(out);
+                })();
+            };
+            img.onerror = function () { resolve(""); };
+            img.src = dataUrl;
+        });
+    }
+
+    /* What he typed, and a photo if one came with it, goes up. Resolves with
+       the message id, or throws. */
+    function send(code, text, image) {
         if (!ready()) return Promise.reject(new Error("no-config"));
         var id = newId();
-        var body = {
-            fields: toFields({
+        var path = threadPath(code) + "/messages/" + id;
+        return fit(image).then(function (shot) {
+            var fields = {
                 project: code,
                 text: text,
                 at: now(),
                 sentAt: Date.now(),
                 answered: false
-            })
-        };
-        var path = threadPath(code) + "/messages/" + id;
-        return fetch(url(path), {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body)
-        }).then(function (r) {
-            if (!r.ok) throw new Error("send-" + r.status);
-            return id;
+            };
+            if (shot) fields.image = shot;
+            return fetch(url(path), {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ fields: toFields(fields) })
+            }).then(function (r) {
+                if (!r.ok) throw new Error("send-" + r.status);
+                return id;
+            });
         });
     }
 
@@ -144,12 +183,17 @@
             (byId[r.messageId] = byId[r.messageId] || []).push(r);
         }
         return messages
-            .filter(function (m) { return m && typeof m.text === "string" && m.text !== ""; })
+            .filter(function (m) {
+                return m && ((typeof m.text === "string" && m.text !== "") || (m.image && typeof m.image === "string"));
+            })
             .sort(function (a, b) { return (Number(a.sentAt) || 0) - (Number(b.sentAt) || 0); })
             .map(function (m) {
-                var list = (byId[m.id] || []).filter(function (r) { return r.text; });
+                var list = (byId[m.id] || []).filter(function (r) { return r.text || r.image; });
                 list.sort(function (a, b) { return (Number(a.sentAt) || 0) - (Number(b.sentAt) || 0); });
-                return { id: m.id, text: m.text, at: m.at || "", sentAt: Number(m.sentAt) || 0, replies: list };
+                return {
+                    id: m.id, text: m.text || "", at: m.at || "", sentAt: Number(m.sentAt) || 0,
+                    image: m.image || "", replies: list
+                };
             });
     }
 
@@ -213,6 +257,7 @@
     window.NWHRelay = {
         ready: ready,
         send: send,
+        fit: fit,
         replies: replies,
         messages: messages,
         watch: watch,
