@@ -2350,3 +2350,5 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 
 .hub-chatpanel .hub-chatpage,.hub-chatpanel .hub-chatcol,.hub-chatpanel .hub-card{width:auto !important;max-width:100% !important;box-sizing:border-box}
 .hub-chatpanel .hub-chatcol{padding:0 !important}
+
+.hub-chatpanel-body{padding-bottom:118px}
