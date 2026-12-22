@@ -2360,3 +2360,6 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 .hub-chatpanel-item>span:first-child{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hub-chatpanel-itemcode{flex:0 0 auto;white-space:nowrap}
 @media(max-width:359px){.hub-chatpanel-itemcode{display:none}}
+
+/* the dropdown reads wider than the picker so long project names stay whole */
+.hub-chatpanel-menu{right:auto;width:min(312px,calc(100vw - 56px))}
