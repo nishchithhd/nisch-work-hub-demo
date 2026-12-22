@@ -2375,3 +2375,14 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 .hub-chatbubble{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:999px;border:0;background:#171a2b;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(20,26,50,.28)}
 .hub-chatbubble svg{width:22px;height:22px}
 body.nwh-chat-open .hub-chatbubble,body.nwh-full-chat .hub-chatbubble{display:none}
+
+/* the thread's scrollbar: none on a phone, themed where it is shown */
+.hub-thread,.hub-chatpanel-body{scrollbar-width:thin;scrollbar-color:rgba(24,34,64,.22) transparent}
+.hub-thread::-webkit-scrollbar,.hub-chatpanel-body::-webkit-scrollbar{width:6px;height:6px}
+.hub-thread::-webkit-scrollbar-thumb,.hub-chatpanel-body::-webkit-scrollbar-thumb{background:rgba(24,34,64,.22);border-radius:999px}
+.hub-thread::-webkit-scrollbar-track,.hub-chatpanel-body::-webkit-scrollbar-track{background:transparent}
+.hub-thread::-webkit-scrollbar-button,.hub-chatpanel-body::-webkit-scrollbar-button{display:none;width:0;height:0}
+@media (hover:none),(max-width:719px){
+ .hub-thread,.hub-chatpanel-body{scrollbar-width:none;-ms-overflow-style:none}
+ .hub-thread::-webkit-scrollbar,.hub-chatpanel-body::-webkit-scrollbar{display:none;width:0;height:0}
+}

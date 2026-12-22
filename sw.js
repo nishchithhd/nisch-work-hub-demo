@@ -1,9 +1,9 @@
 /* The shell is cached so the app opens without a connection and shows the last
    state it had, rather than a browser error. Data still comes from Firestore;
    when that read fails the page keeps what it last drew. */
-var CACHE = "nish-shell-v62";
+var CACHE = "nish-shell-v63";
 var SHELL = [
-  "./", "index.html", "app.css?v=78", "app.js?v=73", "relay.js?v=4",
+  "./", "index.html", "app.css?v=79", "app.js?v=73", "relay.js?v=4",
   "relay-config.js?v=2", "config.js?v=36", "milestones.js?v=7",
   "inter-latin-400-normal.woff2", "inter-latin-500-normal.woff2", "inter-latin-600-normal.woff2",
   "icon-192.png", "icon-512.png", "manifest.webmanifest"
@@ -25,11 +25,13 @@ self.addEventListener("fetch", function (e) {
     e.respondWith(fetch(req).catch(function () { return caches.match("index.html"); }));
     return;
   }
-  e.respondWith(caches.match(req).then(function (hit) {
-    return hit || fetch(req).then(function (res) {
+  /* the network answers first, so a new build is never masked by an old cache;
+     the cache is what is left when the network is not there */
+  e.respondWith(fetch(req).then(function (res) {
+    if (res && res.ok) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      return res;
-    }).catch(function () { return hit; });
-  }));
+    }
+    return res;
+  }).catch(function () { return caches.match(req); }));
 });
