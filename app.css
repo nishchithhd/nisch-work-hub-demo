@@ -2347,3 +2347,6 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 .hub-chatpanel-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:transparent;font:inherit;font-size:15px;color:inherit;padding:11px 10px;border-radius:10px;text-align:left}
 .hub-chatpanel-item.is-on{background:rgba(124,92,240,.1)}
 .hub-chatpanel-itemcode{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.5}
+
+.hub-chatpanel .hub-chatpage,.hub-chatpanel .hub-chatcol,.hub-chatpanel .hub-card{width:auto !important;max-width:100% !important;box-sizing:border-box}
+.hub-chatpanel .hub-chatcol{padding:0 !important}
