@@ -2327,7 +2327,7 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 /* chat bubbles keep the line breaks and numbered lines exactly as written */
 .hub-msg-body{white-space:pre-wrap;overflow-wrap:anywhere}
 /* one chat panel, opened from the dock bubble */
-.hub-chatpanel{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#f7f5fb}
+.hub-chatpanel{position:fixed;left:auto;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;flex-direction:column;width:min(340px,calc(100vw - 24px));height:min(480px,calc(100dvh - 190px));background:#fff;border:1px solid rgba(24,34,64,.08);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(20,26,50,.28),0 2px 8px rgba(20,26,50,.08)}
 .hub-chatpanel-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(24,34,64,.08);background:#fff}
 .hub-chatpanel-pick{flex:1 1 auto;min-width:0;height:44px;border-radius:12px;border:1px solid rgba(24,34,64,.14);background:#fff;font:inherit;font-size:15px;padding:0 12px}
 .hub-chatpanel-close{flex:0 0 auto;height:44px;padding:0 16px;border-radius:12px;border:0;background:#171a2b;color:#fff;font:inherit;font-size:14px}
@@ -2337,7 +2337,7 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 .hub-chatpanel .hub-card{height:auto !important;min-height:0 !important;overflow:visible !important}
 .hub-chatpanel .hub-thread{min-height:0 !important;max-height:none !important;overflow:visible !important}
 .hub-chatpanel .hub-composer{position:sticky !important;bottom:0;background:#f7f5fb;padding-top:8px}
-@media(min-width:720px){.hub-chatpanel{inset:auto auto 0 50%;transform:translateX(-50%);width:min(720px,94vw);height:min(86dvh,760px);border-radius:24px 24px 0 0;box-shadow:0 -20px 70px rgba(20,26,50,.3);overflow:hidden}}
+@media(min-width:720px){.hub-chatpanel{right:24px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(380px,94vw);height:min(560px,calc(100dvh - 200px));border-radius:22px}}
 
 .hub-chatpanel-picker{position:relative;flex:1 1 auto;min-width:0}
 .hub-chatpanel-pick{display:flex;align-items:center;gap:8px;width:100%;height:44px;border-radius:12px;border:1px solid rgba(24,34,64,.14);background:#fff;font:inherit;font-size:15px;padding:0 12px;text-align:left}
