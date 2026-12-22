@@ -2355,3 +2355,8 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 
 .hub-chatpanel .hub-composer{position:static !important;background:transparent;padding-top:10px}
 .hub-chatpanel-body{padding-bottom:18px}
+
+/* dropdown rows: one line each, name first, tag never pushes a row taller */
+.hub-chatpanel-item>span:first-child{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hub-chatpanel-itemcode{flex:0 0 auto;white-space:nowrap}
+@media(max-width:359px){.hub-chatpanel-itemcode{display:none}}
