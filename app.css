@@ -2368,7 +2368,7 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 .hub-chatpanel-body .hub-thread{max-height:none!important}
 .hub-chatpanel .hub-composer{position:sticky!important;bottom:0;z-index:2;background:#fff;padding-top:10px;margin-top:8px}
 /* the full chat page: full width thread, composer pinned above the dock */
-.hub-chatpage--full{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.hub-chatpage--full{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));height:auto!important;min-height:0!important;display:block}
 .hub-chatpage--full .hub-thread{max-height:calc(100dvh - 360px)!important;overflow-y:auto!important}
 .hub-chatpage--full .hub-composer{position:sticky!important;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:2;background:#fff;padding-top:10px;margin-top:10px}
 /* the quick-chat bubble, above the dock on every screen */
