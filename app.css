@@ -2338,3 +2338,12 @@ body:has(.hub-shell[data-page="/chat"]), body:has(.hub-shell[data-page="/project
 .hub-chatpanel .hub-thread{min-height:0 !important;max-height:none !important;overflow:visible !important}
 .hub-chatpanel .hub-composer{position:sticky !important;bottom:0;background:#f7f5fb;padding-top:8px}
 @media(min-width:720px){.hub-chatpanel{inset:auto auto 0 50%;transform:translateX(-50%);width:min(720px,94vw);height:min(86dvh,760px);border-radius:24px 24px 0 0;box-shadow:0 -20px 70px rgba(20,26,50,.3);overflow:hidden}}
+
+.hub-chatpanel-picker{position:relative;flex:1 1 auto;min-width:0}
+.hub-chatpanel-pick{display:flex;align-items:center;gap:8px;width:100%;height:44px;border-radius:12px;border:1px solid rgba(24,34,64,.14);background:#fff;font:inherit;font-size:15px;padding:0 12px;text-align:left}
+.hub-chatpanel-pickname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.hub-chatpanel-caret{flex:0 0 auto;font-size:11px;opacity:.6}
+.hub-chatpanel-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:3;max-height:44dvh;overflow-y:auto;background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(20,26,50,.22);border:1px solid rgba(24,34,64,.08);padding:6px}
+.hub-chatpanel-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:transparent;font:inherit;font-size:15px;color:inherit;padding:11px 10px;border-radius:10px;text-align:left}
+.hub-chatpanel-item.is-on{background:rgba(124,92,240,.1)}
+.hub-chatpanel-itemcode{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.5}
